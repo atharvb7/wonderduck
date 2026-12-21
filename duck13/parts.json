@@ -1,0 +1,406 @@
+{
+ "trunk_frame": {
+  "kind": "structure",
+  "link": "trunk",
+  "grams": 102.7,
+  "size_mm": [
+   124.0,
+   96.0,
+   130.9
+  ],
+  "watertight": true
+ },
+ "deck": {
+  "kind": "structure",
+  "link": "trunk",
+  "grams": 21.7,
+  "size_mm": [
+   92.0,
+   92.0,
+   6.0
+  ],
+  "watertight": true
+ },
+ "neck": {
+  "kind": "structure",
+  "link": "neck_pitch",
+  "grams": 15.3,
+  "size_mm": [
+   20.0,
+   53.2,
+   87.9
+  ],
+  "watertight": true
+ },
+ "head_mount": {
+  "kind": "structure",
+  "link": "head_pitch",
+  "grams": 10.1,
+  "size_mm": [
+   34.8,
+   53.2,
+   51.5
+  ],
+  "watertight": true
+ },
+ "head_plate": {
+  "kind": "structure",
+  "link": "head_yaw",
+  "grams": 11.9,
+  "size_mm": [
+   60.0,
+   60.0,
+   5.0
+  ],
+  "watertight": true
+ },
+ "left_hip_yaw": {
+  "kind": "structure",
+  "link": "left_hip_yaw",
+  "grams": 16.3,
+  "size_mm": [
+   39.5,
+   40.0,
+   68.0
+  ],
+  "watertight": true
+ },
+ "right_hip_yaw": {
+  "kind": "structure",
+  "link": "right_hip_yaw",
+  "grams": 16.3,
+  "size_mm": [
+   39.5,
+   40.0,
+   68.0
+  ],
+  "watertight": true
+ },
+ "left_pelvis": {
+  "kind": "structure",
+  "link": "left_hip_roll",
+  "grams": 21.9,
+  "size_mm": [
+   63.4,
+   68.5,
+   27.8
+  ],
+  "watertight": true
+ },
+ "right_pelvis": {
+  "kind": "structure",
+  "link": "right_hip_roll",
+  "grams": 21.9,
+  "size_mm": [
+   63.4,
+   68.5,
+   27.8
+  ],
+  "watertight": true
+ },
+ "left_thigh": {
+  "kind": "structure",
+  "link": "left_hip_pitch",
+  "grams": 27.4,
+  "size_mm": [
+   25.5,
+   61.0,
+   108.4
+  ],
+  "watertight": true
+ },
+ "right_thigh": {
+  "kind": "structure",
+  "link": "right_hip_pitch",
+  "grams": 27.4,
+  "size_mm": [
+   25.5,
+   61.0,
+   108.4
+  ],
+  "watertight": true
+ },
+ "left_shin": {
+  "kind": "structure",
+  "link": "left_knee",
+  "grams": 27.4,
+  "size_mm": [
+   25.5,
+   61.0,
+   108.5
+  ],
+  "watertight": true
+ },
+ "right_shin": {
+  "kind": "structure",
+  "link": "right_knee",
+  "grams": 27.4,
+  "size_mm": [
+   25.5,
+   61.0,
+   108.5
+  ],
+  "watertight": true
+ },
+ "left_foot": {
+  "kind": "structure",
+  "link": "left_ankle",
+  "grams": 33.0,
+  "size_mm": [
+   111.0,
+   61.0,
+   50.6
+  ],
+  "watertight": true
+ },
+ "right_foot": {
+  "kind": "structure",
+  "link": "right_ankle",
+  "grams": 33.0,
+  "size_mm": [
+   111.0,
+   61.0,
+   50.6
+  ],
+  "watertight": true
+ },
+ "odm_body_front": {
+  "kind": "cover",
+  "link": "trunk",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 76.5,
+  "size_mm": [
+   10.0,
+   110.0,
+   143.0
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 0 mm3 to clear Duck13's brackets"
+ },
+ "odm_body_back": {
+  "kind": "cover",
+  "link": "trunk",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 58.9,
+  "size_mm": [
+   40.0,
+   110.0,
+   125.0
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 0 mm3 to clear Duck13's brackets"
+ },
+ "odm_body_middle_bottom": {
+  "kind": "cover",
+  "link": "trunk",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 70.2,
+  "size_mm": [
+   150.0,
+   110.0,
+   86.2
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 8978 mm3 to clear Duck13's brackets"
+ },
+ "odm_battery_pack_lid": {
+  "kind": "cover",
+  "link": "trunk",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 13.2,
+  "size_mm": [
+   7.5,
+   51.4,
+   86.4
+  ],
+  "watertight": true,
+  "colour": "graphite",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 0 mm3 to clear Duck13's brackets"
+ },
+ "odm_body_middle_top": {
+  "kind": "cover",
+  "link": "trunk",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 41.3,
+  "size_mm": [
+   150.0,
+   110.0,
+   56.8
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 1183 mm3 to clear Duck13's brackets"
+ },
+ "odm_left_cache": {
+  "kind": "cover",
+  "link": "left_hip_pitch",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 35.3,
+  "size_mm": [
+   90.0,
+   40.0,
+   152.6
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 1346 mm3 to clear Duck13's brackets"
+ },
+ "odm_right_cache": {
+  "kind": "cover",
+  "link": "right_hip_pitch",
+  "source": "Open Duck Mini v2 (Apache-2.0)",
+  "grams": 35.3,
+  "size_mm": [
+   90.0,
+   40.0,
+   152.6
+  ],
+  "watertight": true,
+  "colour": "cream",
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 1346 mm3 to clear Duck13's brackets"
+ },
+ "head_top": {
+  "kind": "shell",
+  "link": "head_yaw",
+  "design": "own",
+  "colour": "cream",
+  "grams": 50.4,
+  "size_mm": [
+   96.8,
+   139.7,
+   51.0
+  ],
+  "watertight": true
+ },
+ "head_base": {
+  "kind": "shell",
+  "link": "head_yaw",
+  "design": "own",
+  "colour": "cream",
+  "grams": 46.0,
+  "size_mm": [
+   94.3,
+   133.4,
+   16.8
+  ],
+  "watertight": true
+ },
+ "neck_sleeve": {
+  "kind": "shell",
+  "link": "neck_pitch",
+  "design": "own",
+  "colour": "cream",
+  "grams": 18.9,
+  "size_mm": [
+   27.9,
+   61.1,
+   95.8
+  ],
+  "watertight": true,
+  "note": "two halves in parts/print/, glue around the neck"
+ },
+ "face_plate": {
+  "kind": "shell",
+  "link": "head_yaw",
+  "design": "own",
+  "colour": "graphite",
+  "grams": 7.4,
+  "size_mm": [
+   7.8,
+   95.0,
+   40.0
+  ],
+  "watertight": true
+ },
+ "screen_preview": {
+  "kind": "preview",
+  "link": "head_yaw",
+  "colour": "screen",
+  "grams": 0.0,
+  "note": "render only: the display, not a printed part"
+ },
+ "screen_bg": {
+  "kind": "preview",
+  "link": "head_yaw",
+  "colour": "black",
+  "grams": 0.0,
+  "note": "render only: the display, not a printed part"
+ },
+ "ear_l": {
+  "kind": "shell",
+  "link": "head_yaw",
+  "design": "own",
+  "colour": "graphite",
+  "grams": 4.1,
+  "size_mm": [
+   34.0,
+   6.2,
+   34.0
+  ],
+  "watertight": true
+ },
+ "ear_r": {
+  "kind": "shell",
+  "link": "head_yaw",
+  "design": "own",
+  "colour": "graphite",
+  "grams": 4.4,
+  "size_mm": [
+   34.0,
+   11.0,
+   34.0
+  ],
+  "watertight": true
+ },
+ "top_hatch": {
+  "kind": "shell",
+  "link": "trunk",
+  "colour": "graphite",
+  "grams": 9.2,
+  "size_mm": [
+   54.5,
+   59.0,
+   4.6
+  ],
+  "watertight": true,
+  "note": "roof hatch behind the neck: lift for USB / boards"
+ },
+ "comp_pir_hcsr501": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_speaker_40": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_switch_kcd1": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_battery_2x18650": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_imu_mpu6050": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ }
+}

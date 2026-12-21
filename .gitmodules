@@ -1,0 +1,6 @@
+[submodule "wonderduck_rl"]
+	path = wonderduck_rl
+	url = https://github.com/Hiwonder/wonderduck_rl.git
+[submodule "wonderduck_hardware"]
+	path = wonderduck_hardware
+	url = https://github.com/Hiwonder/wonderduck_hardware.git

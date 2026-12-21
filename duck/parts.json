@@ -1,0 +1,163 @@
+{
+ "torso_tray": {
+  "volume_cm3": 110.1,
+  "grams": 88.1,
+  "size_mm": [
+   130.0,
+   110.0,
+   46.0
+  ],
+  "watertight": true
+ },
+ "torso_lid": {
+  "volume_cm3": 67.6,
+  "grams": 54.1,
+  "size_mm": [
+   130.0,
+   110.0,
+   51.2
+  ],
+  "watertight": true
+ },
+ "neck_link": {
+  "volume_cm3": 11.6,
+  "grams": 9.2,
+  "size_mm": [
+   19.8,
+   44.0,
+   67.1
+  ],
+  "watertight": true
+ },
+ "head_base": {
+  "volume_cm3": 12.4,
+  "grams": 9.9,
+  "size_mm": [
+   34.6,
+   44.0,
+   55.8
+  ],
+  "watertight": true
+ },
+ "head_shell": {
+  "volume_cm3": 44.8,
+  "grams": 35.9,
+  "size_mm": [
+   54.0,
+   54.0,
+   104.0
+  ],
+  "watertight": true
+ },
+ "fit_test_MG996R": {
+  "volume_cm3": 29.2,
+  "grams": 23.3,
+  "size_mm": [
+   86.5,
+   59.8,
+   79.6
+  ],
+  "watertight": true
+ },
+ "l_hip_yoke": {
+  "volume_cm3": 19.6,
+  "grams": 15.7,
+  "size_mm": [
+   40.0,
+   33.2,
+   56.5
+  ],
+  "watertight": true
+ },
+ "l_hip_cross": {
+  "volume_cm3": 27.7,
+  "grams": 22.2,
+  "size_mm": [
+   99.8,
+   59.8,
+   36.4
+  ],
+  "watertight": true
+ },
+ "l_thigh": {
+  "volume_cm3": 31.7,
+  "grams": 25.3,
+  "size_mm": [
+   27.7,
+   59.8,
+   109.8
+  ],
+  "watertight": true
+ },
+ "l_shin": {
+  "volume_cm3": 31.7,
+  "grams": 25.3,
+  "size_mm": [
+   27.7,
+   59.8,
+   109.8
+  ],
+  "watertight": true
+ },
+ "l_foot": {
+  "volume_cm3": 37.5,
+  "grams": 30.0,
+  "size_mm": [
+   104.0,
+   60.0,
+   58.8
+  ],
+  "watertight": true
+ },
+ "r_hip_yoke": {
+  "volume_cm3": 19.6,
+  "grams": 15.7,
+  "size_mm": [
+   40.0,
+   33.2,
+   56.5
+  ],
+  "watertight": true
+ },
+ "r_hip_cross": {
+  "volume_cm3": 27.7,
+  "grams": 22.2,
+  "size_mm": [
+   99.8,
+   59.8,
+   36.4
+  ],
+  "watertight": true
+ },
+ "r_thigh": {
+  "volume_cm3": 31.7,
+  "grams": 25.3,
+  "size_mm": [
+   27.7,
+   59.8,
+   109.8
+  ],
+  "watertight": true
+ },
+ "r_shin": {
+  "volume_cm3": 31.7,
+  "grams": 25.3,
+  "size_mm": [
+   27.7,
+   59.8,
+   109.8
+  ],
+  "watertight": true
+ },
+ "r_foot": {
+  "volume_cm3": 37.5,
+  "grams": 30.0,
+  "size_mm": [
+   104.0,
+   60.0,
+   58.8
+  ],
+  "watertight": true
+ },
+ "_total_print_g": 434.0
+}

@@ -1,0 +1,321 @@
+{
+ "trunk_frame": {
+  "kind": "structure",
+  "grams": 71.2,
+  "size_mm": [
+   139.0,
+   100.0,
+   73.2
+  ],
+  "watertight": true
+ },
+ "neck": {
+  "kind": "structure",
+  "grams": 12.6,
+  "size_mm": [
+   17.0,
+   21.9,
+   104.0
+  ],
+  "watertight": true
+ },
+ "head_mount": {
+  "kind": "structure",
+  "grams": 11.3,
+  "size_mm": [
+   34.6,
+   44.0,
+   56.8
+  ],
+  "watertight": true
+ },
+ "head_plate": {
+  "kind": "structure",
+  "grams": 15.3,
+  "size_mm": [
+   70.0,
+   60.0,
+   12.0
+  ],
+  "watertight": true
+ },
+ "left_hip_yaw": {
+  "kind": "structure",
+  "grams": 13.7,
+  "size_mm": [
+   43.7,
+   34.0,
+   57.6
+  ],
+  "watertight": true
+ },
+ "right_hip_yaw": {
+  "kind": "structure",
+  "grams": 13.7,
+  "size_mm": [
+   43.7,
+   34.0,
+   57.6
+  ],
+  "watertight": true
+ },
+ "left_hip_roll": {
+  "kind": "structure",
+  "grams": 21.9,
+  "size_mm": [
+   78.2,
+   98.1,
+   45.4
+  ],
+  "watertight": true
+ },
+ "right_hip_roll": {
+  "kind": "structure",
+  "grams": 21.9,
+  "size_mm": [
+   78.2,
+   98.1,
+   45.4
+  ],
+  "watertight": true
+ },
+ "left_thigh": {
+  "kind": "structure",
+  "grams": 24.0,
+  "size_mm": [
+   101.0,
+   37.0,
+   75.5
+  ],
+  "watertight": true
+ },
+ "right_thigh": {
+  "kind": "structure",
+  "grams": 24.0,
+  "size_mm": [
+   101.0,
+   37.0,
+   75.5
+  ],
+  "watertight": true
+ },
+ "left_shin": {
+  "kind": "structure",
+  "grams": 23.3,
+  "size_mm": [
+   39.1,
+   67.9,
+   99.1
+  ],
+  "watertight": true
+ },
+ "right_shin": {
+  "kind": "structure",
+  "grams": 23.3,
+  "size_mm": [
+   39.1,
+   67.9,
+   99.1
+  ],
+  "watertight": true
+ },
+ "left_foot": {
+  "kind": "structure",
+  "grams": 29.6,
+  "size_mm": [
+   93.0,
+   70.0,
+   56.3
+  ],
+  "watertight": true
+ },
+ "right_foot": {
+  "kind": "structure",
+  "grams": 29.6,
+  "size_mm": [
+   93.0,
+   70.0,
+   56.3
+  ],
+  "watertight": true
+ },
+ "deck": {
+  "kind": "structure",
+  "grams": 14.6,
+  "size_mm": [
+   100.0,
+   70.0,
+   7.4
+  ],
+  "watertight": true
+ },
+ "body_shell": {
+  "kind": "shell",
+  "grams": 96.5,
+  "size_mm": [
+   252.5,
+   204.0,
+   109.1
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "print open side down, no supports"
+ },
+ "head_top": {
+  "kind": "shell",
+  "grams": 35.2,
+  "size_mm": [
+   107.4,
+   104.0,
+   67.0
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "print upside down (split face on the bed)"
+ },
+ "head_bottom": {
+  "kind": "shell",
+  "grams": 26.5,
+  "size_mm": [
+   99.7,
+   92.7,
+   23.5
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "print floor down"
+ },
+ "beak": {
+  "kind": "shell",
+  "grams": 13.1,
+  "size_mm": [
+   61.7,
+   50.0,
+   17.9
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "orange",
+  "note": "orange, 2 walls 10% infill"
+ },
+ "visor": {
+  "kind": "shell",
+  "grams": 8.1,
+  "size_mm": [
+   28.7,
+   76.0,
+   46.0
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "graphite",
+  "note": "graphite/black, outside face down on a curved support or print as is with tree supports"
+ },
+ "eye_lens_left": {
+  "kind": "shell",
+  "grams": 0.7,
+  "size_mm": [
+   15.3,
+   10.4,
+   22.8
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "white",
+  "note": "white, 100% infill; LED diffuser"
+ },
+ "eye_lens_right": {
+  "kind": "shell",
+  "grams": 0.7,
+  "size_mm": [
+   15.3,
+   10.4,
+   22.8
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "white",
+  "note": "white, 100% infill; LED diffuser"
+ },
+ "neck_cover": {
+  "kind": "shell",
+  "grams": 8.0,
+  "size_mm": [
+   23.7,
+   42.0,
+   63.0
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "sleeve; print the two halves in parts/print/"
+ },
+ "head_mount_cover": {
+  "kind": "shell",
+  "grams": 13.9,
+  "size_mm": [
+   41.3,
+   50.8,
+   72.1
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "sleeve; print the two halves in parts/print/"
+ },
+ "left_thigh_cover": {
+  "kind": "shell",
+  "grams": 5.0,
+  "size_mm": [
+   109.0,
+   8.0,
+   83.5
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "leg pad: dome up on tree supports"
+ },
+ "right_thigh_cover": {
+  "kind": "shell",
+  "grams": 5.0,
+  "size_mm": [
+   109.0,
+   8.0,
+   83.5
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "leg pad: dome up on tree supports"
+ },
+ "left_shin_cover": {
+  "kind": "shell",
+  "grams": 7.3,
+  "size_mm": [
+   45.1,
+   6.0,
+   105.1
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "leg pad: dome up on tree supports"
+ },
+ "right_shin_cover": {
+  "kind": "shell",
+  "grams": 7.3,
+  "size_mm": [
+   45.1,
+   6.0,
+   105.1
+  ],
+  "watertight": true,
+  "design": "own",
+  "colour": "cream",
+  "note": "leg pad: dome up on tree supports"
+ }
+}

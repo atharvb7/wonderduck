@@ -1,0 +1,242 @@
+[
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -95.0,
+   55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -95.0,
+   -55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -55.0,
+   55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -55.0,
+   -55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -15.0,
+   55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_middle_top -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -15.0,
+   -55.0,
+   456.5
+  ],
+  "wall_mm": 3.0
+ },
+ {
+  "join": "odm_body_front -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   46.0,
+   30.0,
+   456.5
+  ],
+  "wall_mm": 10.0
+ },
+ {
+  "join": "odm_body_back -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -131.0,
+   38.0,
+   456.5
+  ],
+  "wall_mm": 4.2
+ },
+ {
+  "join": "odm_body_front -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   46.0,
+   -30.0,
+   456.5
+  ],
+  "wall_mm": 10.0
+ },
+ {
+  "join": "odm_body_back -> trunk_frame",
+  "screw": "M2 x 8 self-tapping, pan head",
+  "at_mm": [
+   -131.0,
+   -38.0,
+   456.5
+  ],
+  "wall_mm": 4.2
+ },
+ {
+  "join": "hip_yaw pivot (x2)",
+  "screw": "M3 x 12 socket head from below: threads into the pivot plate (threadlocker); the hip-yaw link turns on its shank",
+  "at_mm": [
+   -19.0,
+   "\u00b135",
+   371.0
+  ]
+ },
+ {
+  "join": "odm_body_middle_bottom -> pivot plate",
+  "screw": "M2 x 10 self-tapping",
+  "at_mm": [
+   -32.0,
+   15.0,
+   364.9
+  ]
+ },
+ {
+  "join": "odm_body_middle_bottom -> pivot plate",
+  "screw": "M2 x 10 self-tapping",
+  "at_mm": [
+   -32.0,
+   -15.0,
+   364.9
+  ]
+ },
+ {
+  "join": "odm_body_middle_bottom -> pivot plate",
+  "screw": "M2 x 10 self-tapping",
+  "at_mm": [
+   -4.0,
+   15.0,
+   364.9
+  ]
+ },
+ {
+  "join": "odm_body_middle_bottom -> pivot plate",
+  "screw": "M2 x 10 self-tapping",
+  "at_mm": [
+   -4.0,
+   -15.0,
+   364.9
+  ]
+ },
+ {
+  "join": "battery hatch -> odm_body_back",
+  "screw": "M2 x 12 self-tapping",
+  "at_mm": [
+   -117.8,
+   15.0,
+   384.0
+  ]
+ },
+ {
+  "join": "battery hatch -> odm_body_back",
+  "screw": "M2 x 12 self-tapping",
+  "at_mm": [
+   -117.8,
+   -15.0,
+   384.0
+  ]
+ },
+ {
+  "join": "odm_left_cache -> left_thigh",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -42.0,
+   113.5,
+   380.0
+  ]
+ },
+ {
+  "join": "odm_left_cache -> left_thigh",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -28.0,
+   113.5,
+   380.0
+  ]
+ },
+ {
+  "join": "odm_right_cache -> right_thigh",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -42.0,
+   -113.5,
+   380.0
+  ]
+ },
+ {
+  "join": "odm_right_cache -> right_thigh",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -28.0,
+   -113.5,
+   380.0
+  ]
+ },
+ {
+  "join": "HC-SR501 PIR -> odm_body_front",
+  "screw": "2 x M2 x 6 self-tapping (or M2 x 8 + nut)",
+  "at_mm": [
+   34.5,
+   0.0,
+   418.0
+  ]
+ },
+ {
+  "join": "top_hatch -> odm_body_middle_top",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -76.5,
+   12.0
+  ]
+ },
+ {
+  "join": "top_hatch -> odm_body_middle_top",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -76.5,
+   -12.0
+  ]
+ },
+ {
+  "join": "top_hatch -> odm_body_middle_top",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -49.0,
+   27.4
+  ]
+ },
+ {
+  "join": "top_hatch -> odm_body_middle_top",
+  "screw": "M2 x 6 self-tapping, pan head",
+  "at_mm": [
+   -49.0,
+   -27.4
+  ]
+ }
+]

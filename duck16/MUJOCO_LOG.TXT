@@ -1,0 +1,30 @@
+WARNING Sun Dec 20 21:33:56 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:33:56 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Sun Dec 20 21:35:17 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:35:17 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Sun Dec 20 21:35:38 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:35:38 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Sun Dec 20 21:36:20 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:36:20 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Sun Dec 20 21:41:23 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:41:23 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Sun Dec 20 21:42:54 2026: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING Sun Dec 20 21:42:54 2026: Attach conflict when attaching 'biped_training' to 'mjlab scene', policy is 'warning'
+integrator: parent has 0 (default), child has 3, keeping parent value
+

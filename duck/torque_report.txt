@@ -1,0 +1,16 @@
+total mass 1158 g   crouched stands upright: True
+
+joint        servo    hold  stand  1-leg  load
+l_hip_yaw    MG90S    0.13  0.002  0.000     2%
+l_hip_roll   MG996R   0.65  0.193  0.403    62%
+l_hip_pitch  MG996R   0.65  0.034  0.105    16%
+l_knee       MG996R   0.65  0.183  0.321    49%
+l_ankle      MG996R   0.65  0.063  0.341    52%
+r_hip_yaw    MG90S    0.13  0.003  0.000     2%
+r_hip_roll   MG996R   0.65  0.244  0.000    38%
+r_hip_pitch  MG996R   0.65  0.016  0.000     2%
+r_knee       MG996R   0.65  0.136  0.000    21%
+r_ankle      MG996R   0.65  0.029  0.000     4%
+neck_pitch   SG90     0.10  0.009  0.000     9%
+head_pitch   SG90     0.10  0.008  0.000     8%
+head_yaw     SG90     0.10  0.000  0.000     0%

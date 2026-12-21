@@ -1,0 +1,15 @@
+<mujoco model="duck16_scene">
+  <include file="duck16.xml"/>
+  <visual><global offwidth="1280" offheight="1280"/>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.25 0.25 0.25" specular="0.05 0.05 0.05"/></visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.11 0.35 0.54" rgb2="0.02 0.05 0.13" width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker" mark="edge" rgb1="0.04 0.18 0.27" rgb2="0.015 0.06 0.11" markrgb="0.14 0.82 0.82" width="512" height="512"/>
+    <material name="floor" texture="floor_tex" texuniform="true" texrepeat="6 6" reflectance="0.12"/>
+  </asset>
+  <worldbody>
+    <geom name="ground" type="plane" size="0 0 0.1" friction="1 0.005 0.0001" material="floor"/>
+    <light name="key" pos="0 -1 2" directional="true"/>
+    <light name="fill" pos="-1 1 1.5" directional="true" diffuse="0.48 0.31 0.16" specular="0 0 0"/>
+  </worldbody>
+</mujoco>

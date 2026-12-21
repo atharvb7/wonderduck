@@ -1,0 +1,13 @@
+mass 1226 g, height ~423 mm, stands in home pose: True
+
+joint            servo    hold  stand  worst  load
+left_hip_yaw     SG90     0.10  0.001  0.000     1%
+left_hip_roll    MG996R   0.65  0.010  0.448    69%
+left_hip_pitch   MG996R   0.65  0.008  0.048     7%
+left_knee        MG996R   0.65  0.167  0.499    77%
+left_ankle       MG996R   0.65  0.052  0.361    56%
+neck_pitch       MG90S    0.13  0.012  0.076    58%
+head_pitch       MG90S    0.13  0.005  0.066    51%
+head_yaw         SG90     0.10  0.000  0.001     1%
+
+neck within +-0.6 rad of home:  neck_pitch 0.076 Nm (58%)  head_pitch 0.066 Nm (51%)

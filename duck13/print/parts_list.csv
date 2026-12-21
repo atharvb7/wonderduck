@@ -1,0 +1,33 @@
+file,qty,material,colour,walls,infill_%,supports,size_mm,solid_g_PLA
+trunk_frame_upper,1,PETG or PLA+,any (hidden),4,40,yes,165x104x53,93.5
+trunk_frame_lower,1,PETG or PLA+,any (hidden),4,40,none,52x80x80,67.7
+deck,1,PETG or PLA+,any (hidden),4,40,none,92x92x6,31.6
+neck,1,PETG or PLA+,any (hidden),4,40,yes,88x20x53,22.3
+head_mount,1,PETG or PLA+,any (hidden),4,40,yes,52x35x53,14.8
+head_plate,1,PETG or PLA+,any (hidden),4,40,light (touching bed only),60x60x5,17.3
+left_hip_yaw,1,PETG or PLA+,any (hidden),4,40,yes,40x40x68,23.8
+right_hip_yaw,1,PETG or PLA+,any (hidden),4,40,yes,40x40x68,23.8
+left_pelvis,1,PETG or PLA+,any (hidden),4,40,yes,63x68x28,31.9
+right_pelvis,1,PETG or PLA+,any (hidden),4,40,yes,63x68x28,31.9
+left_thigh,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,39.9
+right_thigh,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,39.9
+left_shin,1,PETG or PLA+,any (hidden),4,40,yes,61x108x25,40.0
+right_shin,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,40.0
+left_foot,1,PETG or PLA+,any (hidden),4,40,yes,51x111x61,48.1
+right_foot,1,PETG or PLA+,any (hidden),4,40,yes,111x51x61,48.1
+odm_body_front,1,PLA,cream,3,15,yes,143x110x11,170.0
+odm_body_back,1,PLA,cream,3,15,yes,40x110x125,130.8
+odm_body_middle_top,1,PLA,cream,3,15,yes,150x110x57,91.8
+odm_body_middle_bottom,1,PLA,cream,3,15,yes,150x110x86,155.9
+odm_left_cache,1,PLA,cream,3,15,yes,153x90x40,78.4
+odm_right_cache,1,PLA,cream,3,15,yes,153x90x40,78.4
+odm_battery_pack_lid,1,PLA,graphite,3,15,none,86x51x8,29.3
+head_top,1,PLA,cream,3,15,yes,97x140x51,50.4
+head_base,1,PLA,cream,3,15,yes,94x133x17,46.0
+neck_sleeve_a,1,PLA,cream,3,15,light (touching bed only),28x96x21,7.4
+neck_sleeve_b,1,PLA,cream,3,15,yes,96x28x40,11.5
+top_hatch,1,PLA,graphite,3,20,none,59x55x5,15.4
+face_plate,1,PLA,graphite / black,3,15,light (touching bed only),8x95x40,7.4
+ear_l,1,PLA,graphite,3,15,light (touching bed only),34x34x6,4.1
+ear_r,1,PLA,graphite,3,15,light (touching bed only),34x34x11,4.4
+shim_set,1,PETG or PLA+,any,solid,100,none,214x117x2,10.5
