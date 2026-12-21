@@ -254,13 +254,17 @@ void handleLine(String l) {
   } else if (cmd == "codes") listCodes();
   else if (cmd == "forget") { prefs.clear(); Serial.println("[codes] cleared"); }
   else if (cmd == "i2c") i2cScan();
+  else if (cmd == "i2cswap") {                           // wiring diagnosis: try SDA/SCL swapped, then restore
+    Wire.end(); Wire.begin(PIN_SCL, PIN_SDA); Serial.print("[swapped: SDA on 22, SCL on 21] "); i2cScan();
+    Wire.end(); Wire.begin(PIN_SDA, PIN_SCL); Wire.setClock(400000);
+  }
   else if (cmd == "imu") {
     if (imuOk) Serial.printf("[imu] roll %.1f pitch %.1f  a=(%.2f %.2f %.2f) g  shake %.1f\n", roll, pitch, ax, ay, az, shakeE);
     else Serial.println("[imu] not connected");
   }
   else if (cmd == "status") Serial.printf("mood=%s yaw=%.1f pir=%d imu=%s idle=%lus\n", MOOD_NAME[mood], yaw,
                                          digitalRead(PIN_PIR), imuOk ? "ok" : "none", (millis() - lastActivity) / 1000);
-  else Serial.println("commands: mood look s0..s2 act learn codes forget i2c imu status");
+  else Serial.println("commands: mood look s0..s2 act learn codes forget i2c i2cswap imu status");
 }
 
 // ---------- main ----------
