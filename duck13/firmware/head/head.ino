@@ -1,4 +1,4 @@
-// Duck13 head demo: OLED eyes + SG90 head turn + motion wake + VC-02 voice.
+// Duck13 head demo: OLED eyes + SG90 head turn + motion wake + VC-02 voice + MPU6050 tilt/shake/tap.
 // Board: ESP32 Dev Module.  Wiring: see ../WIRING.md
 //
 // Serial monitor (115200) commands:
@@ -8,15 +8,17 @@
 //   act <action>          run an action (hello, left, right, center, sleep, wake, dance, happy, sad, angry)
 //   learn <action>        link the LAST voice frame from the VC-02 to <action> (saved in flash)
 //   codes / forget        list / clear learned voice codes
+//   imu                   print tilt (roll/pitch, degrees) and acceleration
 //   status
 
 #include <Arduino.h>
 #include <U8g2lib.h>
 #include <ESP32Servo.h>
 #include <Preferences.h>
+#include <Wire.h>
 
 // ---------- pins ----------
-const int PIN_SDA = 21, PIN_SCL = 22;          // SH1106 OLED (I2C)
+const int PIN_SDA = 21, PIN_SCL = 22;          // SH1106 OLED (0x3C) + MPU6050 (0x68), same I2C bus
 const int PIN_SERVO[3] = {18, 19, 23};         // head_yaw, hip_yaw_l, hip_yaw_r (SG90)
 const int PIN_PIR = 27;                        // motion sensor OUT
 const int PIN_VC_RX = 16, PIN_VC_TX = 17;      // VC-02 TX -> 16, VC-02 RX <- 17
@@ -125,6 +127,61 @@ void drawEyes() {
   oled.sendBuffer();
 }
 
+// ---------- MPU6050 (GY-521): tilt, shake, tap ----------
+const uint8_t MPU = 0x68;                      // AD0 low (GY-521 default); 0x69 if AD0 is tied high
+bool imuOk = false;
+float ax = 0, ay = 0, az = 1, roll = 0, pitch = 0, shakeE = 0;   // g, degrees
+float roll0 = 0, pitch0 = 0;                   // mounting offset, taken at boot (stand it level)
+uint32_t imuEventUntil = 0;
+
+bool mpuWrite(uint8_t reg, uint8_t v) {
+  Wire.beginTransmission(MPU); Wire.write(reg); Wire.write(v); return Wire.endTransmission() == 0;
+}
+
+bool mpuRead() {
+  Wire.beginTransmission(MPU); Wire.write(0x3B);
+  if (Wire.endTransmission(false) != 0) return false;
+  if (Wire.requestFrom(MPU, (uint8_t)6) != 6) return false;
+  int16_t r[3];
+  for (int i = 0; i < 3; i++) r[i] = (Wire.read() << 8) | Wire.read();
+  const float k = 1.0f / 16384.0f;             // +-2 g range
+  float nx = r[0] * k, ny = r[1] * k, nz = r[2] * k;
+  float dyn = fabsf(sqrtf(nx * nx + ny * ny + nz * nz) - 1.0f);   // jerk away from plain gravity
+  shakeE = shakeE * 0.9f + dyn;                // decaying "shake energy"
+  if (dyn > 0.9f) { Serial.println("[imu] tap"); touch(); }
+  ax += (nx - ax) * 0.2f; ay += (ny - ay) * 0.2f; az += (nz - az) * 0.2f;
+  roll = atan2f(ay, az) * 57.3f - roll0;
+  pitch = atan2f(-ax, sqrtf(ay * ay + az * az)) * 57.3f - pitch0;
+  return true;
+}
+
+void imuBegin() {
+  Wire.beginTransmission(MPU);
+  imuOk = Wire.endTransmission() == 0 && mpuWrite(0x6B, 0x00) && mpuWrite(0x1C, 0x00) && mpuWrite(0x1A, 0x03);
+  if (!imuOk) { Serial.println("[imu] MPU6050 not found (check SDA 21 / SCL 22 / 3V3): running without it"); return; }
+  delay(50);
+  float r = 0, p = 0;
+  for (int i = 0; i < 40; i++) { mpuRead(); delay(5); }
+  for (int i = 0; i < 20; i++) { mpuRead(); r += roll; p += pitch; delay(5); }
+  roll0 = r / 20; pitch0 = p / 20; shakeE = 0;
+  Serial.printf("[imu] MPU6050 ok, level offset roll %.1f pitch %.1f\n", roll0, pitch0);
+}
+
+void imuReact(uint32_t now) {
+  if (!imuOk || !mpuRead()) return;
+  if (now < imuEventUntil) return;
+  if (shakeE > 6.0f) {                          // shaken: dizzy
+    Serial.println("[imu] shake"); touch(); runScript(S_NO, 4); shakeE = 0; imuEventUntil = now + 2500;
+  } else if (fabsf(roll) > 40 || fabsf(pitch) > 40) {   // tipped over / picked up sideways
+    Serial.printf("[imu] tilted roll %.0f pitch %.0f\n", roll, pitch);
+    touch(); script = nullptr; setMood(SURPRISED, 2000); imuEventUntil = now + 2000;
+  } else if (!script && mood != ASLEEP && (fabsf(roll) > 12 || fabsf(pitch) > 12)) {
+    gazeTX = constrain(-roll / 35.0f, -1.0f, 1.0f);    // eyes slide toward the low side
+    gazeTY = constrain(pitch / 35.0f, -1.0f, 1.0f);
+    nextSaccade = now + 600;
+  }
+}
+
 // ---------- VC-02 voice frames ----------
 uint8_t vcBuf[16]; int vcLen = 0; uint32_t vcLast = 0;
 String lastFrame;                                      // hex of last complete frame
@@ -179,9 +236,13 @@ void handleLine(String l) {
     Serial.printf("[learn] %s -> %s\n", lastFrame.c_str(), arg.c_str());
   } else if (cmd == "codes") listCodes();
   else if (cmd == "forget") { prefs.clear(); Serial.println("[codes] cleared"); }
-  else if (cmd == "status") Serial.printf("mood=%s yaw=%.1f pir=%d idle=%lus\n", MOOD_NAME[mood], yaw,
-                                         digitalRead(PIN_PIR), (millis() - lastActivity) / 1000);
-  else Serial.println("commands: mood look s0..s2 act learn codes forget status");
+  else if (cmd == "imu") {
+    if (imuOk) Serial.printf("[imu] roll %.1f pitch %.1f  a=(%.2f %.2f %.2f) g  shake %.1f\n", roll, pitch, ax, ay, az, shakeE);
+    else Serial.println("[imu] not connected");
+  }
+  else if (cmd == "status") Serial.printf("mood=%s yaw=%.1f pir=%d imu=%s idle=%lus\n", MOOD_NAME[mood], yaw,
+                                         digitalRead(PIN_PIR), imuOk ? "ok" : "none", (millis() - lastActivity) / 1000);
+  else Serial.println("commands: mood look s0..s2 act learn codes forget imu status");
 }
 
 // ---------- main ----------
@@ -191,6 +252,8 @@ void setup() {
   pinMode(PIN_PIR, INPUT);
   prefs.begin("duck-voice", false);
   oled.begin();
+  Wire.setClock(400000);
+  imuBegin();
   ESP32PWM::allocateTimer(0);
   for (int i = 0; i < 3; i++) { servo[i].setPeriodHertz(50); servo[i].attach(PIN_SERVO[i], 500, 2400); }
   for (int i = 1; i < 3; i++) servo[i].write(90 + TRIM[i]);          // hip yaws hold centre
@@ -236,8 +299,9 @@ void loop() {
     if (random(5) == 0) nextBlink = now + 450;          // double blink
   }
 
-  if (now - lastFrameMs >= 20) {                        // 50 Hz: ease gaze + servo, redraw
+  if (now - lastFrameMs >= 20) {                        // 50 Hz: IMU, ease gaze + servo, redraw
     lastFrameMs = now;
+    imuReact(now);
     float g = (mood == ASLEEP || mood == SLEEPY) ? 0.08f : 0.35f;
     gazeX += (gazeTX - gazeX) * g; gazeY += (gazeTY - gazeY) * g;
     yaw += (yawT - yaw) * 0.12f;
