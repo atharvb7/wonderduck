@@ -8,6 +8,7 @@
 //   act <action>          run an action (hello, left, right, center, sleep, wake, dance, happy, sad, angry)
 //   learn <action>        link the LAST voice frame from the VC-02 to <action> (saved in flash)
 //   codes / forget        list / clear learned voice codes
+//   i2c                   list I2C devices found (OLED 0x3C, MPU6050 0x68)
 //   imu                   print tilt (roll/pitch, degrees) and acceleration
 //   status
 
@@ -182,6 +183,18 @@ void imuReact(uint32_t now) {
   }
 }
 
+void i2cScan() {
+  String found;
+  for (uint8_t a = 1; a < 127; a++) {
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission() == 0) {
+      char t[24]; snprintf(t, sizeof t, " 0x%02X%s", a, a == 0x3C || a == 0x3D ? "(OLED)" : (a == 0x68 || a == 0x69) ? "(MPU6050)" : "");
+      found += t;
+    }
+  }
+  Serial.println(found.length() ? "[i2c] found:" + found : "[i2c] nothing on SDA 21 / SCL 22: check wiring and 3V3");
+}
+
 // ---------- VC-02 voice frames ----------
 uint8_t vcBuf[16]; int vcLen = 0; uint32_t vcLast = 0;
 String lastFrame;                                      // hex of last complete frame
@@ -192,7 +205,11 @@ String hexOf(const uint8_t *b, int n) {
   return s;
 }
 
-void onVoiceFrame(const String &hex) {
+void onVoiceFrame(const uint8_t *b, int n) {
+  bool junk = n < 2;                                   // line noise (VC-02 unplugged / booting): 1 byte, all FF or 00
+  for (int i = 0; i < n && !junk; i++) if (b[i] != 0xFF && b[i] != 0x00) break; else if (i == n - 1) junk = true;
+  if (junk) return;
+  String hex = hexOf(b, n);
   lastFrame = hex;
   String act = prefs.getString(hex.c_str(), "");
   Serial.printf("[voice] frame %s -> %s\n", hex.c_str(), act.length() ? act.c_str() : "(unknown: type 'learn <action>')");
@@ -205,7 +222,7 @@ void pollVoice() {
     if (vcLen < (int)sizeof(vcBuf)) vcBuf[vcLen++] = Serial2.read(); else Serial2.read();
     vcLast = millis();
   }
-  if (vcLen && millis() - vcLast > 30) { onVoiceFrame(hexOf(vcBuf, vcLen)); vcLen = 0; }   // 30 ms gap ends a frame
+  if (vcLen && millis() - vcLast > 30) { onVoiceFrame(vcBuf, vcLen); vcLen = 0; }   // 30 ms gap ends a frame
 }
 
 // ---------- serial console ----------
@@ -236,23 +253,26 @@ void handleLine(String l) {
     Serial.printf("[learn] %s -> %s\n", lastFrame.c_str(), arg.c_str());
   } else if (cmd == "codes") listCodes();
   else if (cmd == "forget") { prefs.clear(); Serial.println("[codes] cleared"); }
+  else if (cmd == "i2c") i2cScan();
   else if (cmd == "imu") {
     if (imuOk) Serial.printf("[imu] roll %.1f pitch %.1f  a=(%.2f %.2f %.2f) g  shake %.1f\n", roll, pitch, ax, ay, az, shakeE);
     else Serial.println("[imu] not connected");
   }
   else if (cmd == "status") Serial.printf("mood=%s yaw=%.1f pir=%d imu=%s idle=%lus\n", MOOD_NAME[mood], yaw,
                                          digitalRead(PIN_PIR), imuOk ? "ok" : "none", (millis() - lastActivity) / 1000);
-  else Serial.println("commands: mood look s0..s2 act learn codes forget imu status");
+  else Serial.println("commands: mood look s0..s2 act learn codes forget i2c imu status");
 }
 
 // ---------- main ----------
 void setup() {
   Serial.begin(115200);
   Serial2.begin(VC_BAUD, SERIAL_8N1, PIN_VC_RX, PIN_VC_TX);
+  pinMode(PIN_VC_RX, INPUT_PULLUP);                    // idle-high when the VC-02 is unplugged (no noise frames)
   pinMode(PIN_PIR, INPUT);
   prefs.begin("duck-voice", false);
   oled.begin();
   Wire.setClock(400000);
+  i2cScan();
   imuBegin();
   ESP32PWM::allocateTimer(0);
   for (int i = 0; i < 3; i++) { servo[i].setPeriodHertz(50); servo[i].attach(PIN_SERVO[i], 500, 2400); }
