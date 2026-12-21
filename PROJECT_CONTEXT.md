@@ -1,112 +1,280 @@
-# WonderDuck / Duck13: project context
+# WonderDuck / Duck13: complete project context
 
-Everything needed to pick this project up: what it is, what was decided and why, where everything lives,
-how to run it, and what is still open. Updated 2026-12-21.
+The single file to read before working on this project. It covers what the robot is, what was built and decided (and why), where everything lives, how to run it, and the full plan to the finished investor demo.
 
-## What this is
+**Last updated:** 2026-12-21, after the first flash of the head firmware onto the real ESP32.
 
-**Duck13** is a cheap, cute, 13-servo walking duck robot for an investor demo, part of the "Fridayy"
-physical-AI project.
-- **Joint layout:** copied 1:1 from Open Duck Mini v2 (Apache-2.0).
-- **Ours:** all the servo brackets, the trunk frame, the head and the electronics mounts.
-- **Head:** a robot-style head with a 1.3" OLED face. It is not Disney's BDX head and has no realistic beak or nose.
-- **Walking controller:** trained in simulation (MuJoCo + mjlab, PPO) for 4000 iterations:
-  `duck13/policy/duck13_walk_4000.pt`.
+---
 
-## Hardware
+## 1. The goal
 
-| Have now | Still to buy / arriving |
+**Duck13** is a small, cute, bipedal walking duck robot for an **investor demo** of "Fridayy", the owner's physical-AI orchestrator.
+
+**What it must do in the demo:**
+- walk;
+- look alive: animated eyes on a display face, a head that turns;
+- notice people (motion sensor) and react to being picked up or shaken (IMU);
+- respond to voice commands (VC-02);
+- stream what it sees (ESP32-CAM) to the laptop running Fridayy.
+
+**Constraints:**
+- **Cheap:** hobby servos, an ESP32, and a single round of 3D printing.
+- **Cute and fully covered:** a duck look, not exposed brackets.
+- **Robot-style head with a display face:** no realistic beak or nose.
+
+---
+
+## 2. Rules and decisions (keep these)
+
+| Topic | Decision | Why |
+|---|---|---|
+| Servos | 13 in total. **Legs:** hip roll, hip pitch, knee, ankle = MG996R (×8); hip yaw = SG90 (×2). **Neck:** neck pitch and head pitch = MG90S (×2), with spring counterbalance. **Head yaw:** SG90 (×1). | Owner's budget; 14 or 16 servos was too costly. The SG90s were already owned. |
+| Leg layout | Open Duck Mini v2 joint layout (kinematics), copied 1:1 | Proven open design, Apache-2.0 |
+| Licences | Never use Hiwonder / WonderDuck meshes (CC BY-NC-SA, non-commercial). Use nothing from Open_Duck_Playground (no licence). Keep `odm_source/LICENSE-Apache-2.0` and `NOTICE.md` with any copy. Don't copy Disney BDX features or Open Duck Mini's BDX head. | Investor demo = commercial use |
+| Look | Cute, fully covered. Open Duck Mini body shells. Our own robot-style head with a recessed face panel. No realistic beak or nose. | Owner rejected realistic beaks and the earlier head designs |
+| Head display | The owner's 1.3" mono OLED (SH1106, I2C, 4 pins) shows animated eyes | Owner already had it; the face was reshaped around the small screen |
+| Printing | **One print run only.** The owner has no printer; the parts are bought from a printer owner. | So every fit must tolerate real size spread without test prints |
+| Fits | Servo sizes are the **largest** in any datasheet or clone, plus 0.3 mm a side. Tab holes are slotted. MG996R horn bolts go through radial slots. Printed horn shims and M3 washers absorb horn-height spread. | One-shot print |
+| MG996R horns | 25T aluminium 20 mm disc horns, 4 × M3 | Plastic horns strip under walking loads |
+| Small-servo horns | The stock double-arm horn stays on; the bracket nests over it with a 1.2 mm recess and 2 M2 screws | No extra parts |
+| Power | 2 × 18650 in series (2S), a ≥ 10 A buck converter at 6.0 V for the servos, a 5 V buck for the logic | One cell (3.7 V) cannot drive the MG996Rs |
+| Working style | Few or no subagents (cost); small Sonnet ones only if needed. Commit and push at milestones. | Owner's instruction |
+| Repos | This folder → **github.com/atharvb7/wonderduck** (public). `duck13/` is also mirrored into the private Fridayy repo atharvb7/fridayy (local `~/physhical ai/duck13`). | Owner's instruction |
+
+---
+
+## 3. Hardware
+
+| Owned now | To buy |
 |---|---|
-| ESP32 DevKit, ESP32-CAM | 8 × MG996R, 2 × MG90S (the "cart") |
-| 3 × SG90 | 8 × 25T aluminium disc horns (20 mm, 4 × M3) |
-| 1.3" mono OLED, 4-pin I2C (SH1106) | M2/M3 screw kit (list in the print guide) |
-| VC-02 voice kit, with a ~40 mm speaker | 2nd 18650 cell (same type), 2S holder, 2S BMS, charger |
-| 1 × 18650, 3.7 V 2600 mAh ("sun star") | buck converter ≥ 10 A set to 6.0 V (servos), 5 V mini buck (ESP32/VC-02) |
-| HC-SR501 PIR, MPU6050 (GY-521) | KCD1-101 rocker switch |
-| | 3D-printed parts: printed by someone else, one print run only |
+| ESP32 DevKit (CP210x USB, shows up as `/dev/ttyUSB0`), **flashed and working** | 8 × MG996R, 2 × MG90S |
+| ESP32-CAM | 8 × 25T aluminium disc horns, 20 mm, 4 × M3 |
+| 3 × SG90 | M2/M3 screw kit (exact list in `PRINT_GUIDE.md`) |
+| 1.3" OLED, SH1106, I2C | 2nd 18650 (same type), 2S holder (≤ 79 × 42 × 22 mm), 2S BMS, 2S charger |
+| VC-02 voice kit with a ~40 mm speaker | Buck ≥ 10 A set to 6.0 V (servos); 5 V mini buck (ESP32, VC-02, CAM) |
+| 18650, 3.7 V 2600 mAh ("sun star") | KCD1-101 rocker switch; 470–1000 µF capacitor for the servo rail |
+| HC-SR501 PIR motion sensor | For the head demo now: a 5 V boost module (MT3608 or "18650 to 5 V 2 A") |
+| MPU6050 (GY-521) IMU | The 3D-printed parts (one order) |
 
-## Decisions and rules (keep these)
+---
 
-- **Servos (13):**
-  - legs: hip roll, hip pitch, knee and ankle are MG996R; hip yaw is SG90;
-  - neck: neck pitch and head pitch are MG90S; head yaw is SG90.
-- **Licences:**
-  - Never use the Hiwonder / WonderDuck meshes in our parts (CC BY-NC-SA).
-  - Nothing from Open_Duck_Playground (it has no licence).
-  - Open Duck Mini files are Apache-2.0: keep `odm_source/LICENSE-Apache-2.0` and `NOTICE.md` with any copy.
-- **Look:** a cute duck, fully covered, robot-style head with a display face, no realistic beak.
-- **One-shot print:** every fit must tolerate real-world size spread, because there is no chance to reprint and iterate.
-- **Fits:**
-  - servo sizes are the largest found in any datasheet or clone (TowerPro and Components101 drawings);
-  - pockets add 0.3 mm a side;
-  - slotted tab holes;
-  - radial horn-bolt slots;
-  - printed horn shims and M3 washers for horn-height spread.
+## 4. What was done (history)
 
-## Folder map
+### 4.1 Early designs (superseded, kept for reference)
+1. **`duck/`:** first prototype CAD and torque check.
+2. **`duck16/`:** a WonderDuck look-alike at 1.6× scale on MG996R/MG90S/SG90.
+   - The first sim model came from Hiwonder's model (CC BY-NC-SA). It was then rebuilt with our own geometry and Apache kinematics.
+   - It got its own shells and a GPU walking task.
+   - The owner judged the look "cringe" and wanted it cute and fully covered.
+   - Servo count went 16 → 14 → 13 for cost.
 
-| Folder | What |
+### 4.2 Duck13 design (current)
+1. **Switched to Open Duck Mini v2's joint layout** on the 13 servos, with our own brackets.
+2. **Head iterations v1 → v8:** realistic beak/nose rejected → robot-style head → face reshaped for the small 1.3" OLED → "Open Duck Mini style" robot head, approved ("Looks good").
+3. **Parts** (`parts13.py`, `servokit.py`):
+   - U brackets and servo cages;
+   - trunk frame with an M3 hip-yaw pivot plate;
+   - electronics deck, feet, neck with spring counterbalance, head mount.
+4. **Shells:** Open Duck Mini v2 body shells, carved to clear the moving parts (`carve13.py`) and screwed to frame tabs (`mounts13.py`, 26 screws in `mounts.json`). Plus our own head shells, face plate, ears and neck sleeve.
+5. **Checks:**
+   - `fit13.py`: no collisions anywhere in any joint range;
+   - `qa13.py`: single solids, no servo intrusion, every servo can be slid in, no part overlaps another;
+   - `check13.py`: stands; worst servo loads are knee 62 % and neck pitch 68 % of hold torque.
+6. **Mass:** 1605 g.
+
+### 4.3 Walking training
+- **Setup:**
+  - mjlab (MuJoCo, GPU) + rsl_rl PPO on the RTX 3050;
+  - task `duck13/train/duck13_velocity.py`;
+  - actor and critic MLPs 256-128-64, ELU;
+  - actions are residuals around the HOME pose, 0.25 rad per unit.
+- **Commands:**
+  - forward −0.15…0.25 m/s, rising to 0.35;
+  - sideways ±0.1 m/s;
+  - turning ±0.6 rad/s, rising to 0.9.
+- **Randomization:**
+  - foot friction 0.4–1.2;
+  - pushes;
+  - trunk centre-of-mass offsets;
+  - joint encoder bias ±0.03 rad (planned "pot-hack" servo feedback).
+- **Result:** 4000 iterations, reward 79.6, velocity error 0.13 m/s, no falls.
+  - Policy: `duck13/policy/duck13_walk_4000.pt`.
+  - Videos: `renders/duck13_walk_final.mp4`; `duck13_walk_newparts.mp4` (still walks after the parts changed).
+- **Weight:** trained at 1575 g; the robot is now 1605 g (+2 %).
+
+### 4.4 Print package (one-shot)
+- **Location:** `duck13/print/` (copy at the top level). It holds:
+  - 32 oriented STLs plus the shim sheet;
+  - a 3MF bundle, `parts_list.csv` and `print_report.json`;
+  - `PRINT_GUIDE.md` (settings, hardware list, assembly notes);
+  - an optional fit-test kit;
+  - `duck13_print_files.zip`, the thing to hand to the printer.
+- **Servo sizes** come from the TowerPro and Components101 drawings; the largest value of any source is used.
+- **Tolerant fits:**
+  - slotted tab holes (±1 mm MG996R, ±0.6 mm small servos);
+  - open-ended MG996R nut traps;
+  - radial horn-bolt slots (r 6.5–9 mm);
+  - horn shims 0.5 / 1 / 2 mm and printed M3 washers;
+  - idler-side gaps;
+  - 2 mm hip-pivot play;
+  - floor openings so any gear-tower height sits right.
+- **Electronics mounts** (`elec13.py`). Each component's outline was checked against every printed part and every leg and neck movement:
+  - HC-SR501 chest window + bosses;
+  - 40 mm speaker cradle + belly grille;
+  - KCD1 switch cutout;
+  - 2 × 18650 bay with strap slots;
+  - MPU6050 tray on the deck;
+  - screwed roof hatch over the opening behind the neck (USB access).
+- **Filament:** about 1.3 kg (1 kg cream PLA, 0.5 kg PETG/PLA+, 70 g black/graphite).
+
+### 4.5 Firmware (`duck13/firmware/`)
+- **`head/head.ino`** (ESP32), libraries U8g2 and ESP32Servo:
+  - OLED eyes with moods (normal, happy, sad, angry, surprised, sleepy, asleep), blinking and idle glances;
+  - sleeps after idle;
+  - SG90 head yaw follows the gaze; the 2 hip-yaw SG90s are held at centre;
+  - PIR wakes it or makes it smile;
+  - **MPU6050:** tilt moves the eyes, more than 40° gives a surprised face, a shake gives a dizzy head shake, a tap wakes it;
+  - **VC-02:** voice frames are learned per action with `learn <action>`, stored in flash;
+  - start-up I2C scan; VC-02 line noise is ignored.
+  - **Serial commands (115200 baud):** `mood`, `look`, `s0..s2`, `act`, `learn`, `codes`, `forget`, `i2c`, `imu`, `status`.
+  - **Flashed and verified on the owner's ESP32** (2026-12-21). It boots and answers commands. Nothing is wired to it yet.
+- **`cam/cam.ino`** (ESP32-CAM): MJPEG stream at `http://duckcam.local/`, snapshot at `/jpg`. Wi-Fi name and password go in `cam/secrets.h`, which holds placeholders right now: **don't push real credentials**, the repo is public. Not flashed yet.
+- **`WIRING.md`:** pin map, power, sensor settings, voice teaching.
+
+**Pin map (head demo):**
+
+| Part | Pins |
 |---|---|
-| `duck13/` | **The current robot.** All design code, parts, simulation, training, firmware, print package |
-| `duck13/print/` | Print package: oriented STLs, 3MF, `parts_list.csv`, `print_report.json`, `PRINT_GUIDE.md`, fit-test kit, `duck13_print_files.zip` |
-| `duck13/firmware/` | `head/head.ino` (OLED eyes, servos, PIR, VC-02 voice) and `cam/cam.ino` (ESP32-CAM stream). Wiring in `WIRING.md`; Wi-Fi settings in `cam/secrets.h` |
-| `duck13/policy/`, `duck13/logs/`, `duck13/train/` | Trained walking policy, training checkpoints and training code |
-| `duck13/renders/` | Renders (`v8_*` = current design) and walking videos |
-| `duck13_print_files/`, `duck13_print_files.zip`, `PRINT_GUIDE.md` | Copy of the print package at the top level |
-| `duck16/` | Earlier 16-servo design (superseded) |
-| `duck/` | First prototype CAD (superseded) |
-| `odm_source/` | Open Duck Mini v2 model and licence (joint layout source) |
-| `wonderduck_rl/`, `wonderduck_hardware/` | Hiwonder's WonderDuck repos (git submodules, unmodified). Reference only: their meshes are non-commercial |
-| `requirements-lock.txt` | Exact Python packages of the `.venv` used here (Python 3.12) |
+| OLED (0x3C) and MPU6050 (0x68) | Shared I2C bus: SDA GPIO 21, SCL GPIO 22, 3V3 |
+| Servos | GPIO 18 (head yaw), 19, 23 (hip yaws) |
+| PIR | OUT on GPIO 27, VCC 5 V |
+| VC-02 | TX → GPIO 16, RX ← GPIO 17, 115200 baud |
 
-## Key code in `duck13/`
+---
 
-| File | Role |
+## 5. Where everything is
+
+| Path | What |
 |---|---|
-| `servokit.py` | Servo envelopes (`_SV` table), fastener sizes, cages, U brackets, horn cuts |
-| `parts13.py` | Brackets, trunk frame, deck, feet, battery bay, IMU tray |
-| `head13.py`, `neck13.py` | Head shells, face plate, ears; neck sleeve |
-| `odm_covers.py`, `carve13.py` | Open Duck Mini body shells, carved to clear our moving parts |
-| `mounts13.py` | Screw tabs joining shells to the frame (`mounts.json` lists every screw) |
-| `elec13.py` | PIR window, speaker cradle, switch cutout, roof hatch, component envelopes |
-| `build13.py` | Builds the MuJoCo model `duck13.xml` / `scene13.xml` |
-| `fit13.py` | Collision sweep of every moving part through its joint ranges |
-| `qa13.py` | Checks: single solids, servo intrusion, servo insertion, part overlaps |
-| `check13.py` | Standing test and servo load table |
-| `print13.py` | Orients and exports the print package; splits the frame; makes the shim sheet and fit kit |
-| `render13.py`, `hero13.py`, `render_print.py` | Renders |
+| `duck13/` | The current robot: all code, parts, sim, training, firmware, renders |
+| `duck13/servokit.py` | Servo sizes (`_SV` table), fastener sizes, cages, U brackets, horn cuts |
+| `duck13/parts13.py` | Brackets, frame, deck, feet, battery bay, IMU tray |
+| `duck13/head13.py`, `neck13.py` | Head shells, face plate, ears, neck sleeve |
+| `duck13/odm_covers.py`, `carve13.py`, `mounts13.py`, `elec13.py` | Body shells, carving, shell screws, electronics mounts |
+| `duck13/build13.py` | MuJoCo model (`duck13.xml`, `scene13.xml`) |
+| `duck13/fit13.py`, `qa13.py`, `check13.py` | Motion clearance, manufacturing checks, stand and load check |
+| `duck13/print13.py`, `render_print.py` | Print package export, print layout sheet |
+| `duck13/render13.py`, `hero13.py` | Renders (`renders/v8_*` = current) |
+| `duck13/train/` | Training task, train / play / record scripts; checkpoints in `logs/rsl_rl/` |
+| `duck13/firmware/` | ESP32 head firmware, ESP32-CAM firmware, wiring |
+| `duck13_print_files*`, `PRINT_GUIDE.md` (top level) | Copy of the print package |
+| `duck/`, `duck16/` | Superseded designs |
+| `odm_source/` | Open Duck Mini v2 model + Apache licence |
+| `wonderduck_rl/`, `wonderduck_hardware/` | Hiwonder repos as git submodules, reference only (non-commercial) |
+| `requirements-lock.txt` | Exact Python packages (Python 3.12) |
 
-## How to run
+## 6. How to run
 
 ```bash
-# environment (Python 3.12)
+# Python environment (the 9.8 GB .venv is not in git)
 uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements-lock.txt
+
 cd duck13
-sh run13.sh                               # whole design pipeline + fit13 + qa13
-../.venv/bin/python check13.py            # stand test + servo loads
-../.venv/bin/python print13.py            # print package
+sh run13.sh                                    # whole design pipeline + fit13 + qa13
+../.venv/bin/python check13.py                 # stand + servo loads
+../.venv/bin/python print13.py                 # print package
 ../.venv/bin/python render13.py v8 && ../.venv/bin/python hero13.py v8
+
+# firmware (arduino-cli, esp32 core, U8g2 and ESP32Servo libraries)
+cd firmware
+arduino-cli compile -b esp32:esp32:esp32 head && arduino-cli upload -b esp32:esp32:esp32 -p /dev/ttyUSB0 head
+arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200
 ```
 
-Firmware: arduino-cli with the esp32 core and the U8g2 and ESP32Servo libraries. Boards: `esp32:esp32:esp32` and `esp32:esp32:esp32cam`.
+---
 
-## Status
+## 7. The plan, from here to the finished demo
 
-**Done:**
-- design;
-- automatic checks: no collisions in any joint range, the QA checks pass, the robot stands;
-- mass 1605 g;
-- worst servo loads: knee 62 %, neck pitch 68 %;
-- print package;
-- firmware for the head demo, which compiles.
+Status markers: ✅ done · 🔄 in progress · ⏳ next · ⬜ later
 
-**Not done:**
-- **Design audit for printability and joint tolerances (in progress, requested by the owner).** Each item below is a fit to review and make safe for an FDM print:
-  - shell-to-frame tab fit, currently zero clearance;
-  - frame tenon, currently 0.15 mm;
-  - head lip and face-plate gaps;
-  - nut-trap and M3 clearance sizes;
-  - deck-post fit;
-  - plus a per-part check for overhangs, bridges and tiny features.
-- Nothing has been physically printed or assembled yet.
-- The walking policy is only tested in simulation. It was trained at 1575 g; the robot is now 1605 g. It still walks in simulation (`renders/duck13_walk_newparts.mp4`).
+### Phase A: head demo on the parts already owned 🔄
+1. ✅ Flash the head firmware to the ESP32; it boots and answers commands.
+2. ⏳ **Display:** VCC → 3V3, GND, SDA → 21, SCL → 22. Check: the eyes animate and `i2c` shows `0x3C`.
+3. ⬜ **MPU6050** on the same 4 pins. Check: `i2c` shows `0x68`; `imu` reacts to tilting.
+4. ⬜ **One SG90** (head yaw, GPIO 18), powered from USB 5 V for now. Check: `look 40`, `act hello`. Centre it (`s0 90`) before fitting any horn.
+5. ⬜ **HC-SR501:** VCC 5 V, OUT → 27; time knob minimum, jumper H. Check: `[pir] motion` and a smile.
+6. ⬜ **VC-02:** TX → 16, RX → 17, 5 V. Say each command and `learn <action>` it: hello, left, right, center, sleep, wake, dance, no, happy, sad, angry, surprised.
+7. ⬜ **Battery power:** 18650 → 5 V boost → servo rail + ESP32 VIN; add a 470–1000 µF capacitor.
+8. ⬜ **ESP32-CAM:** put the Wi-Fi in `secrets.h` (never commit it), flash it with the CAM-MB base, open `http://duckcam.local/`.
+9. ⬜ **Fridayy link:** the laptop reads the camera stream and sends commands to the ESP32 over Wi-Fi. The serial console now becomes a small HTTP or WebSocket API on the head ESP32.
+
+### Phase B: finish the print design and order the print
+1. 🔄 **Design audit** (owner-requested, paused mid-way). Make every joint safe for a real FDM printer:
+   - **shell ↔ frame tabs:** currently zero clearance → about 0.3 mm;
+   - **frame tenon:** 0.15 mm → 0.25–0.3 mm;
+   - **head lip and face-plate gaps:** review;
+   - **nut traps and M3 clearance:** printed holes shrink, so nut trap about 3.45 mm circumradius and clearance 3.5 mm;
+   - **deck posts and the hatch:** review the fits;
+   - **per-part print check:** overhangs, bridges, tiny features, elephant-foot edges, horizontal holes (teardrop shape where needed), first-layer area;
+   - visual close-ups of every part.
+2. ⬜ Rebuild; re-run `fit13`, `qa13`, `check13`, `print13`; re-render; update `PRINT_GUIDE.md`; re-zip.
+3. ⬜ Re-check that the walking policy still walks on the final model (`train/play.py`).
+4. ⬜ Send `duck13_print_files.zip` to the printer, with the short instructions from the guide. Get the quote: about 1.3 kg of filament. Ask them to print `fit_test/` first in the same job and to bag left and right parts separately.
+
+### Phase C: buy the rest (in parallel with printing)
+Order everything in the "To buy" column of section 3, plus the screw kit from `PRINT_GUIDE.md`.
+
+### Phase D: assembly
+1. When the parts arrive, check them against `parts_list.csv`. Clean the supports; test-fit each servo in its pocket and sand if tight.
+2. Centre every servo electrically before fitting any horn (`s<n> 90` / a calibration sketch). Note each leftover angle as a trim.
+3. Build the legs:
+   - hip yaw on its M3 pivot;
+   - then pelvis, thigh, shin and foot;
+   - aluminium horns, with horn shims as needed and printed washers on the idler side.
+4. Build the trunk:
+   - the frame is two halves, a tenon and 2 × M3 × 16;
+   - deck, battery bay, IMU tray, switch, speaker, PIR, wiring, hatch;
+   - shells last (bottom shell from below).
+5. Fit the neck and head: springs, MG90S, head plate, OLED behind the face window, ESP32-CAM, ears.
+
+### Phase E: full-robot firmware
+1. **13-servo driver** on the ESP32: LEDC PWM has 16 channels (or a PCA9685 over I2C), plus a joint map, direction signs and trims taken from the sim model.
+2. **Servo position feedback ("pot hack"):**
+   - solder a wire to each MG996R's internal potentiometer wiper;
+   - read the 8 leg wipers on the ESP32's ADC1 pins (GPIO 32–39, 8 channels; usable with Wi-Fi on);
+   - calibrate angle ↔ ADC value. The training already assumes this noisy feedback (encoder bias ±0.03 rad).
+3. **IMU:** gyro + projected gravity from the MPU6050 at 100+ Hz.
+4. **Safety:**
+   - power switch, low-battery cut-off, servo torque-off on a fall (big tilt);
+   - start-up "sit to stand" motion.
+
+### Phase F: walking on the real robot (sim to real)
+1. Measure the real robot (mass, centre of mass, servo speed and lag) and update the sim model.
+2. Retrain or fine-tune with extra randomization:
+   - servo lag;
+   - mass ±15 %;
+   - motor strength;
+   - IMU noise;
+   - feedback delay.
+3. Run the policy **on the ESP32**: export the MLP to C (about 30 k weights) and run it at 50 Hz. The fallback is running it on the laptop over Wi-Fi.
+4. First tests on a harness or string. Tune the trims, then free walking on a flat floor.
+
+### Phase G: Fridayy integration and the demo
+1. The laptop (Fridayy) gets the camera stream and robot state, and sends walk velocity, head moves and moods.
+2. The VC-02 handles offline wake words; Fridayy can add richer voice through the laptop.
+3. **Demo script:**
+   - asleep → someone walks in (PIR) → wakes, eyes open;
+   - voice "hello" → waves its head;
+   - walks forward and turns on command;
+   - picked up → surprised; shaken → dizzy;
+   - the camera view is shown on screen.
+4. Rehearse; record a demo video (renders + real footage); prepare spare servos, a charged battery and a backup video.
+
+---
+
+## 8. Known risks and open questions
+- **Nothing has been printed yet.** The fits are designed for spread but not physically proven. Check the fit-test pieces first.
+- **Untested on the real robot:** the walking policy has only run in simulation. Hobby servos are slow and have play, so expect to retrain with the real measurements (phase F).
+- **The 1-cell 18650** is fine for the head demo only; walking needs 2S and a 10 A buck.
+- **Neck load:** neck pitch is at 68 % of hold torque, which relies on the counterbalance springs.
+- **The repo is public:** keep Wi-Fi credentials and any API keys out of it.
