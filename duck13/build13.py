@@ -177,7 +177,7 @@ def build():
     import head13 as Hd
     g.pos = (Hd.HC - body_origin("head_yaw")) / 1000; g.size = Hd.HR / 1000
     g.contype, g.conaffinity, g.group, g.mass = 0, 1, 3, 0
-    imu = bodies["trunk"].add_site(); imu.name = "imu"; imu.pos = [-0.06, 0, 0.083]
+    imu = bodies["trunk"].add_site(); imu.name = "imu"; imu.pos = [-0.06, 0, 0.077]
 
     for name in ACT_ORDER:
         sv = SERVO[JOINT_SERVO[key_of(name)]]

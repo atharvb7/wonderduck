@@ -2,7 +2,7 @@
  "trunk_frame": {
   "kind": "structure",
   "link": "trunk",
-  "grams": 102.7,
+  "grams": 106.5,
   "size_mm": [
    124.0,
    96.0,
@@ -13,7 +13,7 @@
  "deck": {
   "kind": "structure",
   "link": "trunk",
-  "grams": 21.7,
+  "grams": 19.0,
   "size_mm": [
    92.0,
    92.0,
@@ -24,22 +24,22 @@
  "neck": {
   "kind": "structure",
   "link": "neck_pitch",
-  "grams": 15.3,
+  "grams": 13.8,
   "size_mm": [
-   20.0,
-   53.2,
-   87.9
+   17.1,
+   52.0,
+   86.4
   ],
   "watertight": true
  },
  "head_mount": {
   "kind": "structure",
   "link": "head_pitch",
-  "grams": 10.1,
+  "grams": 9.5,
   "size_mm": [
    34.8,
-   53.2,
-   51.5
+   52.0,
+   52.7
   ],
   "watertight": true
  },
@@ -57,31 +57,31 @@
  "left_hip_yaw": {
   "kind": "structure",
   "link": "left_hip_yaw",
-  "grams": 16.3,
+  "grams": 16.7,
   "size_mm": [
-   39.5,
+   39.9,
    40.0,
-   68.0
+   68.2
   ],
   "watertight": true
  },
  "right_hip_yaw": {
   "kind": "structure",
   "link": "right_hip_yaw",
-  "grams": 16.3,
+  "grams": 16.7,
   "size_mm": [
-   39.5,
+   39.9,
    40.0,
-   68.0
+   68.2
   ],
   "watertight": true
  },
  "left_pelvis": {
   "kind": "structure",
   "link": "left_hip_roll",
-  "grams": 21.9,
+  "grams": 21.7,
   "size_mm": [
-   63.4,
+   64.3,
    68.5,
    27.8
   ],
@@ -90,9 +90,9 @@
  "right_pelvis": {
   "kind": "structure",
   "link": "right_hip_roll",
-  "grams": 21.9,
+  "grams": 21.7,
   "size_mm": [
-   63.4,
+   64.3,
    68.5,
    27.8
   ],
@@ -101,66 +101,66 @@
  "left_thigh": {
   "kind": "structure",
   "link": "left_hip_pitch",
-  "grams": 27.4,
+  "grams": 30.9,
   "size_mm": [
    25.5,
    61.0,
-   108.4
+   110.2
   ],
   "watertight": true
  },
  "right_thigh": {
   "kind": "structure",
   "link": "right_hip_pitch",
-  "grams": 27.4,
+  "grams": 30.9,
   "size_mm": [
    25.5,
    61.0,
-   108.4
+   110.2
   ],
   "watertight": true
  },
  "left_shin": {
   "kind": "structure",
   "link": "left_knee",
-  "grams": 27.4,
+  "grams": 30.9,
   "size_mm": [
    25.5,
    61.0,
-   108.5
+   110.2
   ],
   "watertight": true
  },
  "right_shin": {
   "kind": "structure",
   "link": "right_knee",
-  "grams": 27.4,
+  "grams": 30.9,
   "size_mm": [
    25.5,
    61.0,
-   108.5
+   110.2
   ],
   "watertight": true
  },
  "left_foot": {
   "kind": "structure",
   "link": "left_ankle",
-  "grams": 33.0,
+  "grams": 37.1,
   "size_mm": [
    111.0,
    61.0,
-   50.6
+   51.3
   ],
   "watertight": true
  },
  "right_foot": {
   "kind": "structure",
   "link": "right_ankle",
-  "grams": 33.0,
+  "grams": 37.1,
   "size_mm": [
    111.0,
    61.0,
-   50.6
+   51.3
   ],
   "watertight": true
  },
@@ -196,7 +196,7 @@
   "kind": "cover",
   "link": "trunk",
   "source": "Open Duck Mini v2 (Apache-2.0)",
-  "grams": 70.2,
+  "grams": 68.6,
   "size_mm": [
    150.0,
    110.0,
@@ -204,7 +204,7 @@
   ],
   "watertight": true,
   "colour": "cream",
-  "note": "Open Duck Mini v2 (Apache-2.0), cut 8978 mm3 to clear Duck13's brackets"
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 11907 mm3 to clear Duck13's brackets"
  },
  "odm_battery_pack_lid": {
   "kind": "cover",
@@ -224,7 +224,7 @@
   "kind": "cover",
   "link": "trunk",
   "source": "Open Duck Mini v2 (Apache-2.0)",
-  "grams": 41.3,
+  "grams": 40.2,
   "size_mm": [
    150.0,
    110.0,
@@ -232,13 +232,13 @@
   ],
   "watertight": true,
   "colour": "cream",
-  "note": "Open Duck Mini v2 (Apache-2.0), cut 1183 mm3 to clear Duck13's brackets"
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 2361 mm3 to clear Duck13's brackets"
  },
  "odm_left_cache": {
   "kind": "cover",
   "link": "left_hip_pitch",
   "source": "Open Duck Mini v2 (Apache-2.0)",
-  "grams": 35.3,
+  "grams": 35.2,
   "size_mm": [
    90.0,
    40.0,
@@ -246,13 +246,13 @@
   ],
   "watertight": true,
   "colour": "cream",
-  "note": "Open Duck Mini v2 (Apache-2.0), cut 1346 mm3 to clear Duck13's brackets"
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 1539 mm3 to clear Duck13's brackets"
  },
  "odm_right_cache": {
   "kind": "cover",
   "link": "right_hip_pitch",
   "source": "Open Duck Mini v2 (Apache-2.0)",
-  "grams": 35.3,
+  "grams": 35.2,
   "size_mm": [
    90.0,
    40.0,
@@ -260,18 +260,18 @@
   ],
   "watertight": true,
   "colour": "cream",
-  "note": "Open Duck Mini v2 (Apache-2.0), cut 1346 mm3 to clear Duck13's brackets"
+  "note": "Open Duck Mini v2 (Apache-2.0), cut 1539 mm3 to clear Duck13's brackets"
  },
  "head_top": {
   "kind": "shell",
   "link": "head_yaw",
   "design": "own",
   "colour": "cream",
-  "grams": 50.4,
+  "grams": 55.7,
   "size_mm": [
    96.8,
-   139.7,
-   51.0
+   139.8,
+   52.5
   ],
   "watertight": true
  },
@@ -280,11 +280,11 @@
   "link": "head_yaw",
   "design": "own",
   "colour": "cream",
-  "grams": 46.0,
+  "grams": 40.7,
   "size_mm": [
-   94.3,
-   133.4,
-   16.8
+   91.7,
+   128.4,
+   28.5
   ],
   "watertight": true
  },
@@ -293,11 +293,11 @@
   "link": "neck_pitch",
   "design": "own",
   "colour": "cream",
-  "grams": 18.9,
+  "grams": 17.9,
   "size_mm": [
-   27.9,
-   61.1,
-   95.8
+   25.0,
+   63.5,
+   94.3
   ],
   "watertight": true,
   "note": "two halves in parts/print/, glue around the neck"
@@ -307,11 +307,11 @@
   "link": "head_yaw",
   "design": "own",
   "colour": "graphite",
-  "grams": 7.4,
+  "grams": 7.3,
   "size_mm": [
-   7.8,
-   95.0,
-   40.0
+   8.2,
+   94.4,
+   39.7
   ],
   "watertight": true
  },
@@ -334,10 +334,10 @@
   "link": "head_yaw",
   "design": "own",
   "colour": "graphite",
-  "grams": 4.1,
+  "grams": 3.7,
   "size_mm": [
    34.0,
-   6.2,
+   5.2,
    34.0
   ],
   "watertight": true
@@ -347,7 +347,7 @@
   "link": "head_yaw",
   "design": "own",
   "colour": "graphite",
-  "grams": 4.4,
+  "grams": 4.0,
   "size_mm": [
    34.0,
    11.0,
@@ -399,6 +399,41 @@
  "comp_imu_mpu6050": {
   "kind": "component",
   "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_esp32_devkit": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_pca9685": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_belly_bay": {
+  "kind": "component",
+  "link": "trunk",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_oled13": {
+  "kind": "component",
+  "link": "head_yaw",
+  "colour": "black",
+  "grams": 0.01,
+  "note": "envelope of a bought component, for clearance checks only: NOT printed"
+ },
+ "comp_esp32cam": {
+  "kind": "component",
+  "link": "head_yaw",
   "colour": "black",
   "grams": 0.01,
   "note": "envelope of a bought component, for clearance checks only: NOT printed"

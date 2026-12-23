@@ -1,0 +1,115 @@
+fit classes (mm per side): bought part in pocket CLR 0.3, pocket ceiling +ROOF 0.35, printed slide fit SLIDE 0.25, shell on seat FREE 0.3, pivot RUN 0.3
+
+1. servo pockets: room each side of the case (mm), measured by moving the case until it touches
+   ok   left_hip_yaw       SG90    x+ 0.30  x- 0.30  z+ 0.30  z- 0.30
+   ok   right_hip_yaw      SG90    x+ 0.30  x- 0.30  z+ 0.30  z- 0.30
+   ok   left_hip_roll      MG996R  x+ 0.30  x- 0.30  z+ 0.30  z- 0.65*   (* = ceiling as printed)
+   ok   right_hip_roll     MG996R  x+ 0.30  x- 0.30  z+ 0.30  z- 0.65*   (* = ceiling as printed)
+   ok   left_hip_pitch     MG996R  x+ 0.65*  x- 0.30  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   right_hip_pitch    MG996R  x+ 0.30  x- 0.65*  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   left_knee          MG996R  x+ 0.30  x- 0.65*  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   right_knee         MG996R  x+ 0.65*  x- 0.30  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   left_ankle         MG996R  x+ 0.30  x- 0.65*  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   right_ankle        MG996R  x+ 0.65*  x- 0.30  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   neck_pitch         MG90S   x+ 0.30  x- 0.30  z+ 0.30  z- 0.65*   (* = ceiling as printed)
+   ok   head_pitch         MG90S   x+ 0.65*  x- 0.30  z+ 0.30  z- 0.30   (* = ceiling as printed)
+   ok   head_yaw           SG90    x+ 0.30  x- 0.30  z+ 0.30  z- 0.30
+
+2. MG996R tab bolts: nut goes in / cannot turn / has plastic over it / bolt and driver lines clear
+   ok   left_hip_yaw       SG90    self-tapping pilots open (0.00 mm3 in the screw cores), driver line 0.00 mm3
+   ok   right_hip_yaw      SG90    self-tapping pilots open (0.00 mm3 in the screw cores), driver line 0.00 mm3
+   ok   left_hip_roll      in left_hip_yaw   ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   right_hip_roll     in right_hip_yaw  ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   left_hip_pitch     in left_pelvis    ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   right_hip_pitch    in right_pelvis   ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   left_knee          in left_thigh     ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   right_knee         in right_thigh    ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   left_ankle         in left_shin      ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   right_ankle        in right_shin     ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00) ok(in 0.00, jams at 8 deg, 13 mm2 seat 100% solid, bolt 0.00)  driver 0.00
+   ok   neck_pitch         MG90S   self-tapping pilots open (0.00 mm3 in the screw cores), driver line 0.00 mm3
+   ok   head_pitch         MG90S   self-tapping pilots open (0.00 mm3 in the screw cores), driver line 0.00 mm3
+   ok   head_yaw           SG90    self-tapping pilots open (0.00 mm3 in the screw cores), driver line 0.00 mm3
+
+3. idler pivots: nut drops in / cannot turn / bolt line / bushing running clearance / reach of the bolt head
+   ok   left_hip_roll      nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   right_hip_roll     nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   left_hip_pitch     nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   right_hip_pitch    nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   left_knee          nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   right_knee         nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   left_ankle         nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   right_ankle        nut in 0.00 turn 1.9  bolt line 0.00  bushing 3.6 mm, at +-0.25: 0.00  bolt <= 11.5 mm  reach: clear
+   ok   neck_pitch         nut in 0.00 turn 1.9  bolt line 0.00  bushing 5.9 mm, at +-0.25: 0.00  bolt <= 14.6 mm  reach: clear
+   ok   head_pitch         nut in 0.00 turn 1.9  bolt line 0.00  bushing 5.9 mm, at +-0.25: 0.00  bolt <= 14.6 mm  reach: clear
+
+4. horn side: bolts line up with their slots and can be reached
+   ok   left_hip_yaw       stock double-arm horn in its 1.2 mm recess: 0.00 mm3
+   ok   right_hip_yaw      stock double-arm horn in its 1.2 mm recess: 0.00 mm3
+   ok   left_hip_roll      disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   right_hip_roll     disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   left_hip_pitch     disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   right_hip_pitch    disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   left_knee          disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   right_knee         disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   left_ankle         disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   right_ankle        disc horn: M3 bolts on 13-17 mm circles 0.00 mm3, rim outside the heads 1.15 mm, reach: clear
+   ok   neck_pitch         stock double-arm horn in its 1.2 mm recess: 0.00 mm3
+   ok   head_pitch         stock double-arm horn in its 1.2 mm recess: 0.00 mm3
+   ok   head_yaw           stock double-arm horn in its 1.2 mm recess: 0.00 mm3
+
+5. every U bracket slides onto its servo (horn on the spline, idler bushing not yet in)
+   ok   left_hip_roll      left_pelvis    worst overlap on the way 0.00 mm3 (straight on)
+   ok   right_hip_roll     right_pelvis   worst overlap on the way 0.00 mm3 (straight on)
+   ok   left_hip_pitch     left_thigh     worst overlap on the way 0.00 mm3 (straight on)
+   ok   right_hip_pitch    right_thigh    worst overlap on the way 0.00 mm3 (straight on)
+   ok   left_knee          left_shin      worst overlap on the way 0.00 mm3 (straight on)
+   ok   right_knee         right_shin     worst overlap on the way 0.00 mm3 (straight on)
+   ok   left_ankle         left_foot      worst overlap on the way 0.00 mm3 (straight on)
+   ok   right_ankle        right_foot     worst overlap on the way 0.00 mm3 (straight on)
+   ok   neck_pitch         neck           worst overlap on the way 0.00 mm3 (1.35 mm off to the idler side, then dropped onto the horn)
+   ok   head_pitch         head_mount     worst overlap on the way 0.00 mm3 (1.35 mm off to the idler side, then dropped onto the horn)
+
+6. hip-yaw pivots
+   ok   left  bushing 8.8 mm in the plate at +-0.25: 0.00  M3 x 20: 9.5 mm of thread in a solid boss (100% plastic round it)  thrust-washer room 1.8-3.5 mm above the plate + 2.0-0.3 mm below = 3.8 mm  shell hole 0.00  link slides in 0.00
+   ok   right bushing 8.8 mm in the plate at +-0.25: 0.00  M3 x 20: 9.5 mm of thread in a solid boss (100% plastic round it)  thrust-washer room 1.8-3.5 mm above the plate + 2.0-0.3 mm below = 3.8 mm  shell hole 0.00  link slides in 0.00
+
+7. printed fits: how far the part can move each way before it touches (mm; free = more than 0.5)
+   ok   trunk_frame_lower        on trunk_frame_upper    SLIDE 0.25:  +x 0.25  -x 0.25  +y 0.25  -y 0.25  +z seat  -z free
+   ok   head_top                 on head_base            SLIDE 0.25:  +x 0.25  -x 0.25  +y 0.25  -y 0.25  +z free  -z seat
+   ok   face_plate               on head_top             SLIDE 0.25:  +x free  -x 0.25  +y 0.25  -y 0.25  +z 0.25  -z 0.25
+   ok   ear_l plug               on head_top             SLIDE 0.25:  +x 0.25  -x 0.25  +y free  -y free  +z 0.25  -z 0.25
+   ok   ear_r plug               on head_top             SLIDE 0.25:  +x 0.25  -x 0.25  +y free  -y free  +z 0.25  -z 0.25
+   ok   head_plate               on head_base            FREE 0.30:  +x 0.30  -x 0.30  +y 0.30  -y 0.30  +z 0.20  -z free
+   ok   odm_body_middle_top      on trunk_frame_upper    FREE 0.30:  +x free  -x free  +y 0.30  -y 0.30  +z free  -z free
+   ok   odm_body_front           on trunk_frame_upper    FREE 0.30:  +x free  -x 0.30  +y free  -y free  +z free  -z free
+   ok   odm_body_back            on trunk_frame_upper    FREE 0.30:  +x 0.40  -x free  +y 0.40  -y 0.40  +z free  -z free
+   ok   odm_body_middle_bottom   on trunk_frame_lower    FREE 0.30:  +x 0.30  -x 0.30  +y 0.30  -y 0.30  +z 0.30  -z free
+   ok   deck                     on trunk_frame_upper    FREE 0.30:  +x free  -x free  +y free  -y free  +z free  -z seat
+   ok   top_hatch                on odm_body_middle_top  FREE 0.30:  +x free  -x 0.30  +y 0.30  -y 0.30  +z free  -z seat
+   ok   odm_left_cache           on left_thigh           FREE 0.30:  +x free  -x free  +y free  -y 0.30  +z free  -z free
+   ok   odm_right_cache          on right_thigh          FREE 0.30:  +x free  -x free  +y 0.30  -y free  +z free  -z free
+
+8. assembly paths: overlap on the way to its place (mm3; 0 = free)
+   ok   keel half raised into the floor's socket       0.00
+   ok   deck lowered onto its posts                    0.00
+   ok   top shell lowered over the frame               0.00
+   ok   bottom shell raised from below                 0.00
+   ok   front plate pushed on from the front           0.00
+   ok   back plate pushed on from behind               0.00
+   ok   roof hatch lowered                             0.00
+   ok   head base lowered onto the head plate          0.00
+   ok   head top lowered onto the base                 0.00
+   ok   face plate pushed in from the front            0.00
+   ok   left ear cap pressed in                        0.00
+   ok   right ear cap pressed in                       0.00
+   ok   left hip cover onto the thigh                  0.00
+   ok   right hip cover onto the thigh                 0.00
+
+9. symmetry
+   ok   right-hand leg parts are mirror images of the left-hand ones (largest difference 0.00 mm3)
+
+10. printing
+   ok   every servo pocket's relieved face is its ceiling in the print orientation
+   idler bolts: MG996R joints M3 x 10 (longest that fits 11.5), MG90S joints M3 x 14 (longest 14.6)
+
+AUDIT: all fits, fasteners and assembly paths pass

@@ -25,14 +25,16 @@ Keep `../odm_source/LICENSE-Apache-2.0` and `../odm_source/NOTICE.md` alongside 
 ## Pipeline
 ```bash
 cd ~/wonderduck/duck13
-./run13.sh                # parts13, head13, odm_covers, build13, carve13, neck13, build13, fit13
+sh run13.sh               # parts13, head13, odm_covers, build13, carve13, mounts13, elec13, neck13, clean13, build13, fit13 --dense, qa13, audit13
 ../.venv/bin/python check13.py      # servo loads (stand + squat/sway/nod)
 ../.venv/bin/python render13.py v7  # renders/v7_grid.png
 ../.venv/bin/python hero13.py v7    # renders/v7_hero.png, v7_face.png
 ```
 
 ## Status (2026-12-21)
-- **Print-ready:** `print/` has every part as an oriented STL (plus one 3MF), a fit-test kit, `parts_list.csv` and `PRINT_GUIDE.md` (settings and hardware). `python print13.py` regenerates it.
+- **Print-ready for a Bambu Lab A1:** `print/` has every part as an oriented STL, 10 ready-arranged plates, a fit-test kit, `parts_list.csv` and `PRINT_GUIDE.md` (settings, hardware, assembly). `python print13.py` regenerates it.
+- **Tolerance audit** (`audit13.py`, part of `run13.sh`): 108 checks on the finished meshes - the bought boards in their mounts with plugs on (camera, display, deck, belly, battery), pocket clearances, every nut's insertion path and anti-rotation, bolt and driver lines, bushings, printed fits, assembly paths, left/right symmetry.
+- **Build order** (`assembly13.py`): the whole build simulated step by step with the print files: every part's way in and a driver on every screw. `python assembly13.py export` writes `assembly/data.json`; `assembly/build_site.py` turns it into the 3D assembly page (`assembly/Duck13_assembly.html`, one offline file, and `assembly/site/`); `film/` holds the Blender scripts of the two films.
 - **Manufacturing QA** (`qa13.py`, part of `run13.sh`) checks four things:
   - every part is one solid;
   - no servo intrudes into any part;
@@ -40,9 +42,10 @@ cd ~/wonderduck/duck13
   - no two parts overlap.
 - **Clearance:** `fit13.py` finds no collisions anywhere in the joint ranges.
 - **Fasteners:**
-  - M3 bolts with nut traps on the MG996R tabs;
+  - M3 bolts into nuts in slide-in channels on the MG996R tabs;
+  - printed flanged bushings, clamped by an M3 bolt, at every idler pivot and both hip-yaw pivots;
   - 25T aluminium disc horns (4 × M3) on every MG996R joint;
   - nested stock horns with M2 slots on the SG90/MG90S;
   - all body shells screwed to the frame (`mounts13.py`, list in `mounts.json`).
-- **Mass and loads:** total mass is 1.60 kg. Worst servo loads are knee 61 % and neck pitch 69 %.
-- **Walking:** trained for 4000 rounds (`policy/`). It still walks on the updated model.
+- **Mass and loads:** total mass is 1.63 kg. Worst servo loads are knee 62 % and neck pitch 68 %.
+- **Walking:** trained for 4000 rounds (`policy/`) at 1575 g. Not re-run on the redesigned model.

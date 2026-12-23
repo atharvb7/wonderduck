@@ -1,33 +1,33 @@
-file,qty,material,colour,walls,infill_%,supports,size_mm,solid_g_PLA
-trunk_frame_upper,1,PETG or PLA+,any (hidden),4,40,yes,165x104x53,93.5
-trunk_frame_lower,1,PETG or PLA+,any (hidden),4,40,none,52x80x80,67.7
-deck,1,PETG or PLA+,any (hidden),4,40,none,92x92x6,31.6
-neck,1,PETG or PLA+,any (hidden),4,40,yes,88x20x53,22.3
-head_mount,1,PETG or PLA+,any (hidden),4,40,yes,52x35x53,14.8
-head_plate,1,PETG or PLA+,any (hidden),4,40,light (touching bed only),60x60x5,17.3
-left_hip_yaw,1,PETG or PLA+,any (hidden),4,40,yes,40x40x68,23.8
-right_hip_yaw,1,PETG or PLA+,any (hidden),4,40,yes,40x40x68,23.8
-left_pelvis,1,PETG or PLA+,any (hidden),4,40,yes,63x68x28,31.9
-right_pelvis,1,PETG or PLA+,any (hidden),4,40,yes,63x68x28,31.9
-left_thigh,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,39.9
-right_thigh,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,39.9
-left_shin,1,PETG or PLA+,any (hidden),4,40,yes,61x108x25,40.0
-right_shin,1,PETG or PLA+,any (hidden),4,40,yes,108x61x25,40.0
-left_foot,1,PETG or PLA+,any (hidden),4,40,yes,51x111x61,48.1
-right_foot,1,PETG or PLA+,any (hidden),4,40,yes,111x51x61,48.1
-odm_body_front,1,PLA,cream,3,15,yes,143x110x11,170.0
-odm_body_back,1,PLA,cream,3,15,yes,40x110x125,130.8
-odm_body_middle_top,1,PLA,cream,3,15,yes,150x110x57,91.8
-odm_body_middle_bottom,1,PLA,cream,3,15,yes,150x110x86,155.9
-odm_left_cache,1,PLA,cream,3,15,yes,153x90x40,78.4
-odm_right_cache,1,PLA,cream,3,15,yes,153x90x40,78.4
-odm_battery_pack_lid,1,PLA,graphite,3,15,none,86x51x8,29.3
-head_top,1,PLA,cream,3,15,yes,97x140x51,50.4
-head_base,1,PLA,cream,3,15,yes,94x133x17,46.0
-neck_sleeve_a,1,PLA,cream,3,15,light (touching bed only),28x96x21,7.4
-neck_sleeve_b,1,PLA,cream,3,15,yes,96x28x40,11.5
-top_hatch,1,PLA,graphite,3,20,none,59x55x5,15.4
-face_plate,1,PLA,graphite / black,3,15,light (touching bed only),8x95x40,7.4
-ear_l,1,PLA,graphite,3,15,light (touching bed only),34x34x6,4.1
-ear_r,1,PLA,graphite,3,15,light (touching bed only),34x34x11,4.4
-shim_set,1,PETG or PLA+,any,solid,100,none,214x117x2,10.5
+file,qty,material,colour,walls,infill_%,supports,brim,size_mm,solid_g_PLA
+trunk_frame_upper,1,PETG,any (hidden),4,40,build plate only,no,165x103x53,92.5
+trunk_frame_lower,1,PETG,any (hidden),4,40,none,no,52x86x80,72.9
+deck,1,PETG,any (hidden),4,40,none,no,92x92x6,27.8
+neck,1,PETG,any (hidden),4,40,none,no,86x52x17,20.2
+head_mount,1,PETG,any (hidden),4,40,build plate only,yes,35x52x53,13.8
+head_plate,1,PETG,any (hidden),4,40,build plate only,no,60x60x5,17.3
+left_hip_yaw,1,PETG,any (hidden),4,40,build plate only,yes,40x40x68,24.3
+right_hip_yaw,1,PETG,any (hidden),4,40,build plate only,yes,40x40x68,24.3
+left_pelvis,1,PETG,any (hidden),4,40,build plate only,no,64x68x28,32.6
+right_pelvis,1,PETG,any (hidden),4,40,build plate only,no,64x68x28,32.6
+left_thigh,1,PETG,any (hidden),4,40,none,no,110x61x25,45.9
+right_thigh,1,PETG,any (hidden),4,40,none,no,110x61x25,45.9
+left_shin,1,PETG,any (hidden),4,40,none,no,110x61x25,45.9
+right_shin,1,PETG,any (hidden),4,40,none,no,110x61x25,45.9
+left_foot,1,PETG,any (hidden),4,40,build plate only,no,111x61x51,54.1
+right_foot,1,PETG,any (hidden),4,40,build plate only,no,111x61x51,54.1
+odm_body_front,1,PLA,cream,3,15,build plate only,no,110x143x11,170.0
+odm_body_back,1,PLA,cream,3,15,build plate only,no,125x110x40,130.8
+odm_body_middle_top,1,PLA,cream,3,15,none,no,110x150x57,89.2
+odm_body_middle_bottom,1,PLA,cream,3,15,everywhere,no,110x150x86,152.4
+odm_left_cache,1,PLA,cream,3,15,everywhere,no,90x152x40,77.2
+odm_right_cache,1,PLA,cream,3,15,everywhere,no,90x152x40,77.2
+odm_battery_pack_lid,1,PLA,graphite,3,15,none,no,51x86x8,29.3
+head_top,1,PLA,cream,3,15,everywhere,yes,97x140x53,55.7
+head_base,1,PLA,cream,3,15,build plate only,no,92x128x28,40.7
+neck_sleeve_a,1,PLA,cream,3,15,build plate only,no,25x94x20,6.7
+neck_sleeve_b,1,PLA,cream,3,15,build plate only,yes,25x94x44,11.3
+top_hatch,1,PLA,graphite,3,20,none,no,55x59x5,15.4
+face_plate,1,PLA,graphite / black,3,15,everywhere,yes,8x94x40,7.3
+ear_l,1,PLA,graphite,3,15,build plate only,yes,34x34x5,3.7
+ear_r,1,PLA,graphite,3,15,build plate only,yes,34x34x11,4.0
+hardware_set,1,PETG,any,solid,100,none,no,232x156x10,18.1

@@ -36,22 +36,24 @@ physical-AI project.
   - Open Duck Mini files are Apache-2.0: keep `odm_source/LICENSE-Apache-2.0` and `NOTICE.md` with any copy.
 - **Look:** a cute duck, fully covered, robot-style head with a display face, no realistic beak.
 - **One-shot print:** every fit must tolerate real-world size spread, because there is no chance to reprint and iterate.
-- **Fits:**
+- **Printer:** Bambu Lab A1 (256 mm bed, 0.4 mm nozzle). Structure in PETG, covers in PLA.
+- **Same design, feasibility first** (owner, 2026-12-21): keep the servos, joint layout and look; change the structure wherever that makes it print and assemble without rework.
+- **Fits** (constants in `servokit.py`, per side):
   - servo sizes are the largest found in any datasheet or clone (TowerPro and Components101 drawings);
-  - pockets add 0.3 mm a side;
-  - slotted tab holes;
-  - radial horn-bolt slots;
-  - printed horn shims and M3 washers for horn-height spread.
+  - `CLR` 0.30 round a bought part, `ROOF` +0.35 on the pocket face that prints as a ceiling, `SLIDE` 0.25 printed in printed, `FREE` 0.30 shell on its seat, `RUN` 0.30 round a pivot;
+  - M3 tab bolts into nuts that slide down channels from the pocket and are held by their flats;
+  - idler pivots and hip-yaw pivots turn on printed flanged bushings clamped by an M3 bolt;
+  - slotted tab holes, radial horn-bolt slots, printed horn shims for horn-height spread.
 
 ## Folder map
 
 | Folder | What |
 |---|---|
 | `duck13/` | **The current robot.** All design code, parts, simulation, training, firmware, print package |
-| `duck13/print/` | Print package: oriented STLs, 3MF, `parts_list.csv`, `print_report.json`, `PRINT_GUIDE.md`, fit-test kit, `duck13_print_files.zip` |
+| `duck13/print/` | Print package for the A1: oriented STLs, 10 ready plates (`plates/`), 3MF, `parts_list.csv`, `print_report.json`, `PRINT_GUIDE.md`, fit-test kit, `duck13_print_files.zip` |
 | `duck13/firmware/` | `head/head.ino` (OLED eyes, servos, PIR, VC-02 voice) and `cam/cam.ino` (ESP32-CAM stream). Wiring in `WIRING.md`; Wi-Fi settings in `cam/secrets.h` |
 | `duck13/policy/`, `duck13/logs/`, `duck13/train/` | Trained walking policy, training checkpoints and training code |
-| `duck13/renders/` | Renders (`v8_*` = current design) and walking videos |
+| `duck13/renders/` | Renders (`a1_*` = current design, `v8_*` = before the printability redesign) and walking videos |
 | `duck13_print_files/`, `duck13_print_files.zip`, `PRINT_GUIDE.md` | Copy of the print package at the top level |
 | `duck16/` | Earlier 16-servo design (superseded) |
 | `duck/` | First prototype CAD (superseded) |
@@ -68,12 +70,15 @@ physical-AI project.
 | `head13.py`, `neck13.py` | Head shells, face plate, ears; neck sleeve |
 | `odm_covers.py`, `carve13.py` | Open Duck Mini body shells, carved to clear our moving parts |
 | `mounts13.py` | Screw tabs joining shells to the frame (`mounts.json` lists every screw) |
-| `elec13.py` | PIR window, speaker cradle, switch cutout, roof hatch, component envelopes |
+| `elec13.py` | PIR window, speaker cradle, switch cutout, roof hatch, component envelopes (`board_envs()`: ESP32, PCA9685, belly bay, display, ESP32-CAM, with plugs) |
 | `build13.py` | Builds the MuJoCo model `duck13.xml` / `scene13.xml` |
 | `fit13.py` | Collision sweep of every moving part through its joint ranges |
 | `qa13.py` | Checks: single solids, servo intrusion, servo insertion, part overlaps |
+| `clean13.py` | Removes feather edges thinner than 0.5 mm from the carved covers |
+| `audit13.py` | Tolerance and assembly audit of the finished meshes (108 checks): bought boards in their mounts with plugs on, pocket clearances, nut insertion and anti-rotation, bolt and driver lines, bushings, printed fits, assembly paths, symmetry. Exits 1 on failure |
+| `assembly13.py`, `assembly_looks.py` | The whole build in order, checked with the print files themselves: every part's way in, a driver on every screw. `export` writes `assembly/data.json` for the 3D assembly page (`assembly/`, built by `build_site.py`) and the films (`film/`, Blender) |
 | `check13.py` | Standing test and servo load table |
-| `print13.py` | Orients and exports the print package; splits the frame; makes the shim sheet and fit kit |
+| `print13.py` | Orients and exports the print package; splits the frame; adds the break-away pocket props; makes the plates, hardware set and fit kit; measures overhangs and bed contact; cuts every part into its print layers (`hanging`, `ceilings`): nothing may start in mid-air where no support from the plate reaches (structure: build fails; covers: trimmed), and a cover with a one-sided ledge or a bridge over 20 mm above its own walls is listed for supports everywhere. Exits 1 on failure |
 | `render13.py`, `hero13.py`, `render_print.py` | Renders |
 
 ## How to run
@@ -82,9 +87,10 @@ physical-AI project.
 # environment (Python 3.12)
 uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements-lock.txt
 cd duck13
-sh run13.sh                               # whole design pipeline + fit13 + qa13
+sh run13.sh                               # whole design pipeline + fit13 --dense + qa13 + audit13 (about 7 min)
 ../.venv/bin/python check13.py            # stand test + servo loads
-../.venv/bin/python print13.py            # print package
+../.venv/bin/python print13.py            # print package (about 9 min)
+# on Windows: run13.sh finds ../.venv/Scripts/python.exe by itself; use that path for the other two
 ../.venv/bin/python render13.py v8 && ../.venv/bin/python hero13.py v8
 ```
 
@@ -95,18 +101,16 @@ Firmware: arduino-cli with the esp32 core and the U8g2 and ESP32Servo libraries.
 **Done:**
 - design;
 - automatic checks: no collisions in any joint range, the QA checks pass, the robot stands;
-- mass 1605 g;
+- mass 1622 g in the model, about 1.75 kg with screws, nuts and aluminium horns (not modelled);
 - worst servo loads: knee 62 %, neck pitch 68 %;
-- print package;
+- printability redesign for the Bambu Lab A1 (2026-12-21): every fit, fastener and assembly path audited on the finished meshes (`audit13.py`), print package and `PRINT_GUIDE.md` rewritten;
+- bought electronics checked against the meshes (2026-12-21): camera mount (seat, rails, risers; port moved 8.7 mm up the face), display channel (4.0 mm deep, wedges), deck lowered 6 mm for upright plugs, battery sill; every board is an envelope in `elec13.board_envs()` that fit13, qa13 and audit13 check; horn shims fixed (they printed as four loose quarters; now one-piece 24 mm discs);
+- print layers checked (2026-12-22): `print13.hanging` slices every part at its layer height. It found the MG996R horn cheeks' cross-shaped opening (slots run in to the hub hole) leaving the wedge between the two upper slots to print in mid-air on all 8 big-servo joints; `servokit.horn_cut` now cuts each slot as its own hole (ring round the hub, 13-17 mm circles unchanged). Also: the head's glue-ledge bar is cut level (one bridge), a hanging tab on each hip cover is trimmed in print13, and `print13.ceilings` sets supports `everywhere` for covers with a one-sided ledge or a bridge over 20 mm above their own walls (`head_top`, `face_plate`, hip covers, bottom shell). No slicer is installed on this machine: none was run.
+- servo tab bars (2026-12-22): `body_at` cuts a carrier with the servo's bare envelope, so in `thigh`, `shin` and `neck` (whose body starts straight behind the cage's end wall) the tab bar's end sat in a notch with 0.00 mm on both sides and at the end, and audit section 1 moved only the case so it passed. `servokit.tab_end_room` / `parts13.tab_ends_at` now clear the bar's ends across the part (CLR beyond the end); audit section 1 measures the tab bar too. Rule: anything joined to a cage above the tab ledge must be cut with clearance, not with the bare envelope.
 - firmware for the head demo, which compiles.
 
 **Not done:**
-- **Design audit for printability and joint tolerances (in progress, requested by the owner).** Each item below is a fit to review and make safe for an FDM print:
-  - shell-to-frame tab fit, currently zero clearance;
-  - frame tenon, currently 0.15 mm;
-  - head lip and face-plate gaps;
-  - nut-trap and M3 clearance sizes;
-  - deck-post fit;
-  - plus a per-part check for overhangs, bridges and tiny features.
-- Nothing has been physically printed or assembled yet.
-- The walking policy is only tested in simulation. It was trained at 1575 g; the robot is now 1605 g. It still walks in simulation (`renders/duck13_walk_newparts.mp4`).
+- **The neck goes on before the top shell** (2026-12-22): simulating the build showed no order worked before; the roof slot, neck sleeve, hip-yaw links and `head_base` changed for it. Run `assembly13.py` after any geometry change.
+- Nothing from the redesigned package has been physically printed or assembled yet. The fit-test plate (`print/plates/plate_0_fit_test_1.3mf`) is the first thing to print.
+- The ESP32-CAM's lens height on its board and the OLED module's thickness were not measured on the bought parts (makers differ): the mounts adjust with printed risers and wedges.
+- The walking policy is only tested in simulation, and not on this model. It was trained at 1575 g; the robot is now 1622 g (about 1.75 kg with fasteners) with slightly wider legs. Re-run `train/play.py` before using it.

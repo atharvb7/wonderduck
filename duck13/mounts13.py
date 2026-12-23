@@ -10,13 +10,24 @@ import os
 import numpy as np
 import manifold3d as mf
 import trimesh
-from servokit import box, cyl_z, save, bb, M2_PILOT, M
+from servokit import box, cyl_z, save, bb, M2_PILOT, M2_CLEAR, FREE, BUSH, M
 import parts13 as P
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PD = os.path.join(HERE, "parts")
-M2_CLEAR = 2.4
 TAB_W, TAB_H = 10.0, 9.0
+
+
+def grown(man, g, d=None):
+    """man, made g mm bigger: all round, or (d given) towards -d and sideways - what a tab reaching out along d
+    has to stay clear of."""
+    if d is None:
+        vs = [(sx * g, sy * g, sz * g) for sx in (-1, 0, 1) for sy in (-1, 0, 1) for sz in (-1, 0, 1)]
+    else:
+        d = np.asarray(d, float)
+        side = np.array([abs(d[1]), abs(d[0]), 0.0])
+        vs = [(0, 0, 0), tuple(-g * d)] + [tuple(-g * d * 0.5 + g * s * v) for v in (side, np.array([0, 0, 1.0])) for s in (1, -1)]
+    return M.batch_boolean([man.translate(tuple(v)) for v in vs], mf.OpType.Add)
 
 
 def load(name):
@@ -93,7 +104,9 @@ def main():
         if len(hits) < 2:
             raise SystemExit(f"no wall for {cname} at {pe}")
         t_in, t_out = hits[0], hits[1]
-        tb = tab(pe, d, t_in + 0.5 * (t_out - t_in), pe[2]) - man   # tab conforms to the shell's inner face
+        # the tab follows the shell's inner face and stops FREE (0.3 mm) short of it: the shell always goes on,
+        # whatever the printer adds, and the screw pulls the wall onto the tab
+        tb = tab(pe, d, t_in + 0.5 * (t_out - t_in), pe[2]) - grown(man, FREE, d)
         tb = max(tb.decompose(), key=lambda m: m.volume())          # a slanted wall can leave a corner outside: drop it
         pilot = rod(np.array(pe) + np.array(d) * (t_in - 9.0), d, 9.5, M2_PILOT / 2)
         tabs.append(tb - pilot)
@@ -102,22 +115,23 @@ def main():
                            at_mm=[round(float(v), 1) for v in np.array(pe) + np.array(d) * t_out],
                            wall_mm=round(float(t_out - t_in), 1)))
 
-    # middle-bottom: Open Duck's solid floor sits where our pivot plate is -> pocket it (0.25 mm clearance)
-    # and open a socket hole under each hip-yaw pivot bolt so its nyloc can be tightened from below.
+    # middle-bottom: Open Duck's solid floor sits where our pivot plate is -> pocket it (FREE clearance)
+    # and open a hole under each hip-yaw pivot: the bushing's flange, its thrust washers and the bolt head
+    # hang below the plate there, and the bolt is fitted from below with the shell on.
     mb_man, mb_t = covers["odm_body_middle_bottom"]
     lz0, lz1 = P.LOWER["z"]
     lx0, lx1 = P.LOWER["x"]; ly0, ly1 = P.LOWER["y"]
-    region = frame ^ box(lx0 - 8, lx1 + 15, ly0 - 10, ly1 + 10, lz0 - 8, lz1 + 3)
-    g = 0.25
+    region = frame ^ box(lx0 - 8, lx1 + 15, ly0 - 14, ly1 + 14, lz0 - 8, lz1 + 3)
+    g = FREE
     pocket = M.batch_boolean([region.translate(v) for v in
                               [(0, 0, 0), (g, 0, 0), (-g, 0, 0), (0, g, 0), (0, -g, 0), (0, 0, -g), (0, 0, 0.6), (g, g, -g), (-g, -g, -g), (g, -g, -g), (-g, g, -g)]],
                              mf.OpType.Add)
     mb_man = mb_man - pocket
     for sy in (1, -1):
         x, y = P.J["hip_yaw"][0], sy * P.J["hip_yaw"][1]
-        mb_man = mb_man - cyl_z(4.5, 340.0, lz0 + 0.1, x=x, y=y)          # hex-key access to the pivot bolt head
+        mb_man = mb_man - cyl_z(BUSH["flange_r"] + 1.2, 340.0, lz0 + 0.1, x=x, y=y)
     covers["odm_body_middle_bottom"] = (mb_man, mb_t)
-    screws.append(dict(join="hip_yaw pivot (x2)", screw="M3 x 12 socket head from below: threads into the pivot plate (threadlocker); the hip-yaw link turns on its shank",
+    screws.append(dict(join="hip_yaw pivot (x2)", screw=f"M3 x {int(P.PIVOT_BOLT)} from below with an M3 washer, through the {P.PIVOT_BUSH:g} mm printed bushing, cutting its own thread in the hip-yaw link's boss; printed thrust washers on the bushing take up the up-down play",
                        at_mm=[float(P.J["hip_yaw"][0]), "±35", lz0]))
     for x in (-32.0, -4.0):
         for y in (15.0, -15.0):
@@ -151,14 +165,14 @@ def main():
     for side, sy in (("left", 1), ("right", -1)):
         th, _ = load(f"{side}_thigh")
         ca, ca_t = load(f"odm_{side}_cache")
-        ca = ca - M.batch_boolean([th.translate((0, sy * g2, 0)) for g2 in (0.0, 0.2)], mf.OpType.Add)   # never overlap the cheek
+        ca = ca - grown(th, FREE)                     # FREE all round the cheek it sits on; its two screws pull it down
         tb = bb(th)
         y_face = tb[4] if sy > 0 else tb[1]           # outer face of the horn cheek
         cuts_th, cuts_ca = [], []
         for x, z in ((-42.0, 380.0), (-28.0, 380.0)):
-            o = np.array([x, y_face - sy * 3.5, z])
-            cuts_th.append(rod(o, (0, sy, 0), 4.0, M2_PILOT / 2))
-            cuts_ca.append(rod(o + np.array([0, sy * 3.0, 0]), (0, sy, 0), 30.0, M2_CLEAR / 2))
+            o = np.array([x, y_face - sy * 5.0, z])                       # pilot right through the 4 mm cheek
+            cuts_th.append(rod(o, (0, sy, 0), 5.5, M2_PILOT / 2))
+            cuts_ca.append(rod(o + np.array([0, sy * 4.5, 0]), (0, sy, 0), 30.0, M2_CLEAR / 2))
             screws.append(dict(join=f"odm_{side}_cache -> {side}_thigh", screw="M2 x 6 self-tapping, pan head", at_mm=[x, round(float(y_face), 1), z]))
         save(th - M.batch_boolean(cuts_th, mf.OpType.Add), os.path.join(PD, f"{side}_thigh.stl"))
         save(ca - M.batch_boolean(cuts_ca, mf.OpType.Add), os.path.join(PD, f"odm_{side}_cache.stl"))

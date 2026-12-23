@@ -97,6 +97,7 @@ def carve(cover, link, movers, grid):
 
 if __name__ == "__main__":
     its = {k: (v[0], v[1]) for k, v in B.items().items() if k not in ("screen_preview", "screen_bg")}
+    its.update(P.hardware())                # the covers must clear screw heads and bushings too
     info = json.load(open(os.path.join(B.HERE, "parts.json")))
     legs = {k: v for k, v in its.items() if v[1].startswith(("left_", "right_"))}
     neck = {k: v for k, v in its.items() if v[1] in ("neck_pitch", "head_pitch", "head_yaw")}

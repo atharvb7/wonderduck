@@ -101,7 +101,7 @@
  },
  {
   "join": "hip_yaw pivot (x2)",
-  "screw": "M3 x 12 socket head from below: threads into the pivot plate (threadlocker); the hip-yaw link turns on its shank",
+  "screw": "M3 x 20 from below with an M3 washer, through the 8.8 mm printed bushing, cutting its own thread in the hip-yaw link's boss; printed thrust washers on the bushing take up the up-down play",
   "at_mm": [
    -19.0,
    "\u00b135",

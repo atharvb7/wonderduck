@@ -7,6 +7,7 @@ import build13 as B
 
 m = mujoco.MjModel.from_xml_path(os.path.join(B.HERE, "duck13.xml")); d = mujoco.MjData(m)
 ITEMS = {k: (v[0], v[1]) for k, v in B.items().items() if k not in ("screen_preview", "screen_bg")}
+ITEMS.update(B.P.hardware())            # screw heads, bushings and washers that stand proud of the parts
 HOME = B.home_q(m)
 
 
@@ -38,8 +39,10 @@ def check(q, label, hits, only=None):
         ba, bb_ = bbs[a], bbs[b]
         if np.any(ba[3:] < bb_[:3]) or np.any(bb_[3:] < ba[:3]):
             continue
+        if a.startswith("hw_") and b.startswith("hw_"):
+            continue
         v = (world[a] ^ world[b]).volume()
-        if v > 2.0:
+        if v > (0.3 if a.startswith("hw_") or b.startswith("hw_") else 2.0):
             key = tuple(sorted((a, b)))
             if key not in hits or hits[key][0] < v:
                 hits[key] = (v, label)
@@ -67,6 +70,18 @@ if __name__ == "__main__":
             for vb in rng(b):
                 q = dict(HOME); q[a] = va; q[b] = vb
                 check(q, f"{a}={va:+.2f},{b}={vb:+.2f}", hits)
+    if "--dense" in sys.argv:           # every hip yaw x roll x pitch combination, and pitch x knee x ankle
+        g = lambda n, k: np.linspace(*rng(n), k)
+        legs = lambda k, l: not k.startswith(("right_", "servo:right_", "hw_right_")) and l not in ("neck_pitch", "head_pitch", "head_yaw")
+        for y, r, p in itertools.product(g("left_hip_yaw", 5), g("left_hip_roll", 5), g("left_hip_pitch", 7)):
+            q = dict(HOME); q.update(left_hip_yaw=y, left_hip_roll=r, left_hip_pitch=p)
+            check(q, f"yaw={y:+.2f},roll={r:+.2f},pitch={p:+.2f}", hits, legs)
+        for p, k, a in itertools.product(g("left_hip_pitch", 4), g("left_knee", 7), g("left_ankle", 7)):
+            q = dict(HOME); q.update(left_hip_pitch=p, left_knee=k, left_ankle=a)
+            check(q, f"pitch={p:+.2f},knee={k:+.2f},ankle={a:+.2f}", hits, legs)
+        for n, h, y in itertools.product(g("neck_pitch", 5), g("head_pitch", 5), g("head_yaw", 5)):
+            q = dict(HOME); q.update(neck_pitch=n, head_pitch=h, head_yaw=y)
+            check(q, f"neck={n:+.2f},head={h:+.2f},yaw={y:+.2f}", hits, lambda k, l: l in ("trunk", "neck_pitch", "head_pitch", "head_yaw"))
     if not hits:
         print("no collisions anywhere in the joint ranges")
     for (a, b), (v, label) in sorted(hits.items(), key=lambda kv: -kv[1][0]):

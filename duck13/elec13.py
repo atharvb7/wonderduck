@@ -11,6 +11,9 @@ it and qa13 checks no printed part overlaps it. Component envelopes are never pr
   battery  2 x 18650 holder (up to 79 x 42 x 22 mm) in the floor bay (rails in parts13.py).
   IMU   MPU6050 (GY-521) in the keyed deck tray (parts13.part_deck).
   hatch    a screwed cover for the roof opening behind the neck: lift it for the ESP32's USB port and boards.
+  boards   ESP32 DevKit and PCA9685 on the deck with their plugs standing on them, the room in the belly kept for
+           the buck converter and the voice board, and in the head the display module and the ESP32-CAM: all
+           written as envelopes too, so the same two checks cover them.
 """
 import json
 import os
@@ -20,11 +23,10 @@ import numpy as np
 import trimesh
 
 import parts13 as P
-from servokit import box, cyl_z, save, bb, M2_PILOT, M
+from servokit import box, cyl_z, save, bb, M2_PILOT, M2_CLEAR, M
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PD = P.OUT
-M2_CLEAR = 2.4
 SEG = 64
 
 
@@ -144,6 +146,61 @@ def hatch(top, top_t):
     return top, lid, pts, (xo0, xo1, yo0, yo1)
 
 
+# ---------------------------------------------------------------- the way the top shell comes down over the neck
+# The neck link is a U that opens downwards.  A 6 mm bar of the roof (y -31..-25) used to run between its cheeks, so
+# with the neck on the shell could not come down, and with the shell on first the neck's M3 x 14 pivot bolt could not
+# go in (the side wall stands 6 mm from its head): no order of assembly worked.  The roof opening now also takes the
+# idler side, so the shell drops over the finished neck: links, bolts, both sleeve halves, head mount and its servo.
+NECK_WAY = dict(x=(-13.0, 26.0), y=(-45.2, -24.0), z=(480.0, 520.0))
+
+
+def neck_way(top):
+    (x0, x1), (y0, y1), (z0, z1) = NECK_WAY["x"], NECK_WAY["y"], NECK_WAY["z"]
+    r = 3.0                                            # rounded outer corners: no crack starts there
+    return top - M.batch_hull([cyl_z(r, z0, z1, x=x0 + r, y=y0 + r), cyl_z(r, z0, z1, x=x1 - r, y=y0 + r),
+                               box(x0, x1, y1 - 1, y1, z0, z1)])
+
+
+def board_envs():
+    """envelopes of the bought boards, name -> (solid in the zero-pose world, link).  Sizes are the largest on sale,
+    with the plugs that stand on them."""
+    import head13 as H
+    out = {}
+    zt = P.DECK_Z + P.DECK["t"]
+    # ESP32 DevKit (30 or 38 pin, up to 55.5 x 28.5 mm) lying on its back across the back of the deck, a jumper
+    # plug on every pin: can 3.1 + board 1.6 + header 2.5 + plug 14 + 3 mm for the wire to bend = 24.2 mm
+    out["comp_esp32_devkit"] = (box(-103.5, -75.0, -27.75, 27.75, zt + 0.05, zt + 24.2), "trunk")
+    # PCA9685 (62.5 x 25.4 mm) across the front of the deck, its three rows of servo pins towards the back:
+    # solder tails 1.8 + board 1.6 + header 2.5 + servo plug 14 + 4 mm for the lead to bend = 24 mm over the rows
+    # and over the 6 control pins at each end; 16 mm over the rest (terminal block, capacitor)
+    out["comp_pca9685"] = (box(-43.9, -18.5, -31.25, 31.25, zt + 0.05, zt + 16.0)
+                           + box(-43.9, -33.9, -31.25, 31.25, zt + 0.05, zt + 24.0)
+                           + box(-40.0, -22.4, -31.25, -27.5, zt + 0.05, zt + 24.0)
+                           + box(-40.0, -22.4, 27.5, 31.25, zt + 0.05, zt + 24.0), "trunk")
+    # belly, above the speaker and clear of every leg pose: room kept for the buck converter and the voice board
+    # (the battery's zip tie runs under the floor above it)
+    out["comp_belly_bay"] = (box(-111.0, -57.0, -35.0, 35.0, 409.0, 446.5)
+                             - box(-120.0, -112.5 + 2.0, -27.5, 27.5, 400.0, 460.0), "trunk")
+    # display module in the face plate's channel (front 1.2 mm left to the render's stand-in), up to a 1.5 mm
+    # riser under it, and its 4 pins with plugs on behind the top edge
+    xb = H.FACE_X - H.FACE_T
+    bw, bh = H.DSP["board"]
+    z0 = H.SCREEN_Z - H.DSP_DROP - bh / 2
+    out["comp_oled13"] = (box(xb - H.DSP_GAP + 0.05, xb - 1.2, -bw / 2, bw / 2, z0 + 0.05, z0 + bh + 1.5)
+                          + box(xb - H.DSP_GAP - 17.0, xb - H.DSP_GAP + 0.06, -5.3, 5.3, z0 + bh - 3.6, z0 + bh + 1.0), "head_yaw")
+    # ESP32-CAM in its rails with 0 to 6 mm of risers under it; the camera itself stays at the port
+    cs, e = H.CAM_SEAT, H.CAM_HALF
+    x1, x0 = H.CAM_X1 - 0.2, H.CAM_X1 - H.CAM_T + 0.2
+    ct = cs + 40.5 + 6.0
+    out["comp_esp32cam"] = (box(x0, x1, H.CAM_Y - e, H.CAM_Y + e, cs + 0.05, ct)                        # board
+                            + box(x0 - 3.4, x0, H.CAM_Y - 9.2, H.CAM_Y + 9.2, cs + 0.6, ct)             # ESP32 module
+                            + box(x0 - 8.5, x0, H.CAM_Y - 12.7, H.CAM_Y - 10.1, cs + 8.0, ct - 2.0)     # pin headers
+                            + box(x0 - 8.5, x0, H.CAM_Y + 10.1, H.CAM_Y + 12.7, cs + 8.0, ct - 2.0)
+                            + box(x1, x1 + 2.2, H.CAM_Y - 7.6, H.CAM_Y + 7.6, cs + 18.0, ct)            # card slot, connector
+                            + box(x1, x1 + 8.2, H.CAM_Y - 4.3, H.CAM_Y + 4.3, H.CAM_Z - 4.3, H.CAM_Z + 4.3), "head_yaw")   # camera
+    return out
+
+
 def main():
     info = json.load(open(os.path.join(HERE, "parts.json")))
     screws = json.load(open(os.path.join(HERE, "mounts.json")))
@@ -158,6 +215,7 @@ def main():
     bottom, spk_env, z_led = speaker(bottom, bottom_t)
     top, sw_env = switch(top, top_t)
     top, lid, pts, ob = hatch(top, top_t)
+    top = neck_way(top)
     screws += [dict(join="top_hatch -> odm_body_middle_top", screw="M2 x 6 self-tapping, pan head", at_mm=[round(p[0], 1), round(p[1], 1)])
                for p in pts]
 
@@ -176,10 +234,12 @@ def main():
     info["top_hatch"] = dict(kind="shell", link="trunk", colour="graphite", grams=round(lid.volume() / 1000 * 1.24 * 0.6, 1),
                              size_mm=[round(float(v), 1) for v in b[3:] - b[:3]], watertight=True,
                              note="roof hatch behind the neck: lift for USB / boards")
-    for name, env in (("comp_pir_hcsr501", pir_env), ("comp_speaker_40", spk_env), ("comp_switch_kcd1", sw_env),
-                      ("comp_battery_2x18650", bat_env), ("comp_imu_mpu6050", imu_env)):
+    envs = [(n, e, "trunk") for n, e in (("comp_pir_hcsr501", pir_env), ("comp_speaker_40", spk_env), ("comp_switch_kcd1", sw_env),
+                                         ("comp_battery_2x18650", bat_env), ("comp_imu_mpu6050", imu_env))]
+    envs += [(n, e, link) for n, (e, link) in board_envs().items()]
+    for name, env, link in envs:
         save(env, os.path.join(PD, f"{name}.stl"))
-        info[name] = dict(kind="component", link="trunk", colour="black", grams=0.01,
+        info[name] = dict(kind="component", link=link, colour="black", grams=0.01,
                           note="envelope of a bought component, for clearance checks only: NOT printed")
     json.dump(info, open(os.path.join(HERE, "parts.json"), "w"), indent=1)
     json.dump(screws, open(os.path.join(HERE, "mounts.json"), "w"), indent=1)
