@@ -1,6 +1,6 @@
 # Duck13 head demo: wiring
 
-Stage 1 uses only the parts already on hand: ESP32, ESP32-CAM, 3× SG90, 1.3" OLED (SH1106, I2C), VC-02 voice kit, motion sensor, 18650 cell.
+Stage 1 uses only the parts already on hand: ESP32, ESP32-CAM, 3× SG90, 1.3" OLED (SH1106, I2C), VC-02 voice kit, HC-SR501 motion sensor, MPU6050 (GY-521), 18650 cell.
 The code is the same code the full robot will run; legs (MG996R/MG90S) plug in later.
 
 ## ESP32 (main board), firmware `head/`
@@ -9,11 +9,14 @@ The code is the same code the full robot will run; legs (MG996R/MG90S) plug in l
 |---|---|---|
 | OLED 1.3" | VCC / GND | 3V3 / GND |
 | | SDA / SCL | GPIO 21 / GPIO 22 |
+| MPU6050 (GY-521) | VCC / GND | 3V3 / GND |
+| | SDA / SCL | GPIO 21 / GPIO 22 (**same two wires as the OLED**) |
+| | AD0, INT, XDA, XCL | leave unconnected |
 | SG90 #1, **head yaw** | orange (signal) | GPIO 18 |
 | SG90 #2, hip yaw left (calibration only for now) | orange | GPIO 19 |
 | SG90 #3, hip yaw right (calibration only for now) | orange | GPIO 23 |
 | all SG90s | red / brown | **5 V servo rail** / GND (see Power) |
-| Motion sensor (HC-SR501 / AM312) | VCC / GND | 5V (VIN) / GND |
+| HC-SR501 motion sensor | VCC / GND | 5V (VIN) / GND (it needs 5 V; its OUT is 3.3 V, safe for the ESP32) |
 | | OUT | GPIO 27 |
 | VC-02 | VCC / GND | 5V (VIN) / GND |
 | | pin labelled TX | GPIO 16 |
@@ -40,7 +43,21 @@ arduino-cli compile -b esp32:esp32:esp32 head && arduino-cli upload -b esp32:esp
 arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200
 ```
 
-Then type `act hello`, `mood happy`, `look 40`, `status`.
+Then type `act hello`, `mood happy`, `look 40`, `imu`, `status`.
+
+## What the motion sensors do
+
+- **HC-SR501 (PIR):** someone walks past, and it wakes up or smiles.
+  - Turn the **time** knob fully anticlockwise (shortest hold) and the **sensitivity** knob to the middle.
+  - Set the jumper to **H** (repeat trigger).
+  - It needs about 1 minute after power-on to settle; it may trigger randomly until then.
+- **MPU6050:**
+  - Boot it standing level, because it takes "level" from its position at power-on.
+  - **Tilt:** its eyes slide toward the low side.
+  - **Past 40° (picked up, tipped):** surprised face.
+  - **Shake:** dizzy (angry face plus a head shake).
+  - **Sharp tap:** wakes it.
+  - Later, the same sensor gives the walking controller its sense of balance.
 
 ## Teaching it voice commands
 
