@@ -1,5 +1,5 @@
 <mujoco model="duck13">
-  <compiler angle="radian" meshdir="C:\Users\user\Desktop\Projects\duckrobot\wonderduck\duck13\sim_meshes"/>
+  <compiler angle="radian" meshdir="sim_meshes"/>
 
   <asset>
     <mesh name="trunk_graphite" content_type="model/stl" file="trunk_graphite.stl" scale="0.001 0.001 0.001"/>

@@ -6,6 +6,7 @@ Kinematics: odm_source (Apache-2.0) joint axes, 1:1, without head roll and anten
 Every link's visual is the union of the parts that ride on it (parts13 brackets, servo
 bodies, Open Duck Mini covers, our head).  Masses = printed parts + servos + electronics.
 """
+import re
 import json
 import os
 import numpy as np
@@ -245,7 +246,9 @@ SCENE = """<mujoco model="duck13_scene">
 if __name__ == "__main__":
     spec = build()
     m = spec.compile()
-    open(os.path.join(HERE, "duck13.xml"), "w").write(spec.to_xml())
+    # meshdir relative to the xml, so the committed model opens on any computer (MuJoCo resolves it from the file)
+    xml = re.sub(r'meshdir="[^"]*"', 'meshdir="sim_meshes"', spec.to_xml(), count=1)
+    open(os.path.join(HERE, "duck13.xml"), "w").write(xml)
     open(os.path.join(HERE, "scene13.xml"), "w").write(SCENE)
     mujoco.MjModel.from_xml_path(os.path.join(HERE, "scene13.xml"))
     for b in range(1, m.nbody):

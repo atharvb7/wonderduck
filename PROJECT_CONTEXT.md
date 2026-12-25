@@ -103,7 +103,7 @@ The single file to read before working on this project. It covers what the robot
 - **Result:** 4000 iterations, reward 79.6, velocity error 0.13 m/s, no falls.
   - Policy: `duck13/policy/duck13_walk_4000.pt`.
   - Videos: `renders/duck13_walk_final.mp4`; `duck13_walk_newparts.mp4` (still walks after the parts changed).
-- **Weight:** trained at 1575 g; the robot is now 1622 g in the model (about 1.75 kg with fasteners), with slightly wider legs. The policy has **not** been re-run on this model.
+- **Weight:** trained at 1575 g; the robot is now 1622 g in the model (about 1.75 kg with fasteners), with slightly wider legs. Re-run on this model on 2026-12-25: 64 simulated ducks, 10 s on flat ground with no pushes, no falls, mean velocity error 0.04 m/s.
 
 ### 4.4 Print package (one-shot)
 - **Location:** `duck13/print/` (copy at the top level). It holds:
@@ -240,8 +240,8 @@ Status markers: ✅ done · 🔄 in progress · ⏳ next · ⬜ later
 ### Phase B: finish the print design and order the print
 1. ✅ **Design audit** (owner-requested, finished 2026-12-22): every joint, fit and fastener made safe for an FDM printer. See 4.6.
 2. ✅ Rebuilt; `fit13`, `qa13`, `check13`, `audit13`, `assembly13` and `print13` pass; re-rendered; `PRINT_GUIDE.md` rewritten; re-zipped.
-3. ⬜ Re-check that the walking policy still walks on the final model (`train/play.py`).
-4. ⬜ Send `duck13_print_files.zip` to the printer, with the short instructions from the guide. Get the quote: about 0.5 kg PETG, 1 kg cream PLA and 70 g graphite. Ask them to print `plates/plate_0_fit_test_1.3mf` first and to bag left and right parts separately.
+3. ✅ The walking policy still walks on the final model (2026-12-25, see 4.3).
+4. 🔄 The redesigned package was sent to the printer (owner, 2026-12-25); waiting for the parts. It goes with the short instructions from the guide. Get the quote: about 0.5 kg PETG, 1 kg cream PLA and 70 g graphite. Ask them to print `plates/plate_0_fit_test_1.3mf` first and to bag left and right parts separately.
 
 ### Phase C: buy the rest (in parallel with printing)
 Order everything in the "To buy" column of section 3, plus the screw kit from `PRINT_GUIDE.md`.
