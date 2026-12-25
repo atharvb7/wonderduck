@@ -36,13 +36,14 @@ def one(a):
     ax = r.uniform(-3.14, 3.14); t = np.radians(c["imu"]); k = np.array([np.cos(ax), np.sin(ax), 0]); K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
     Q = np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
     n = lambda a, e: a + r.uniform(-e, e, a.shape); hold = [np.zeros(13)] * (c["delay"] + 1); jb = r.uniform(-.02, .02, 13)
-    vs, hs = [], []; pol = s.pol["walk"]; dim = len(pol.mean)
+    vs, hs, L2, L3 = [], [], np.zeros(13), np.zeros(13); pol = s.pol["walk"]; dim = len(pol.mean)
     for i in range(700):
         T = i / 50; cmd = np.array([0, 0, 0] if T < 1 else [.2, 0, 0] if T < 6 else [.1, 0, .6] if T < 10 else [-.12, 0, 0])
         q, qd = d.qpos[s.qa], d.qvel[s.va]; v = s.sensor("imu_lin_vel")
         o = [n(v, .1) if c["speed"] else np.zeros(3)] if dim == 51 else []
         o += [n(Q @ s.sensor("imu_ang_vel"), .2), n(Q @ -s.R[2], .05), n(q - s.home + jb, c["jn"]), n(qd, 1.0), s.last, cmd]
-        a = pol(np.concatenate(o)); s.last = a; hold = hold[1:] + [a]; d.ctrl[s.ctrl_of] = s.home[s.act_j] + .25 * hold[0]
+        if dim == 74: o += [L2, L3]
+        a = pol(np.concatenate(o)); L3, L2, s.last = L2, s.last, a; hold = hold[1:] + [a]; d.ctrl[s.ctrl_of] = s.home[s.act_j] + .25 * hold[0]
         for _ in range(4): mujoco.mj_step(m, d)
         if s.up < .72: return name, True, T, np.nan, np.nan
         if 2 < T < 6: vs.append(v[0])

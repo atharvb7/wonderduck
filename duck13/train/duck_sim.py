@@ -142,7 +142,7 @@ class DuckSim:
     # ---- one 50 Hz control step
     def step(self, skill, cmd=(0, 0, 0)):
         if skill != self.mode:
-            self.mode, self.t_skill, self.last = skill, 0.0, np.zeros(13)
+            self.mode, self.t_skill, self.last, self.last2, self.last3 = skill, 0.0, np.zeros(13), np.zeros(13), np.zeros(13)
         n = (lambda a, k: a + self.rng.uniform(-k, k, a.shape)) if self.noise else (lambda a, k: a)
         q, qd = self.d.qpos[self.qa], self.d.qvel[self.va]
         gyro, grav = n(self.sensor("imu_ang_vel"), .2), n(-self.R[2], .05)
@@ -151,7 +151,7 @@ class DuckSim:
             o = [n(self.sensor("imu_lin_vel"), .1), gyro, grav, n(q - self.home, .01), n(qd, 1.0), self.last, np.array(cmd, float)]
             scale = 0.25
         elif skill == "walkreal":                                # no body-speed reading: what the real duck can sense
-            o = [gyro, grav, n(q - self.home, .03), n(qd, 1.0), self.last, np.array(cmd, float)]
+            o = [gyro, grav, n(q - self.home, .03), n(qd, 1.0), self.last, np.array(cmd, float), self.last2, self.last3]
             scale = 0.25
         else:
             o = [gyro, grav, n(q - self.home, .02), n(qd, 1.0) * 0.1, self.last]
@@ -168,7 +168,7 @@ class DuckSim:
                 p = 2 * math.pi * tt
                 o += [ref - self.home, np.array([math.sin(p / D.T), math.cos(p / D.T), math.sin(p / D.beat / 2), math.cos(p / D.beat / 2)])]
         a = self.pol[skill](np.concatenate(o))
-        self.last = a
+        self.last3, self.last2, self.last = self.last2, self.last, a
         full = np.array(ref, float); full[self.act_j] += scale * a
         self.drive(full)
 

@@ -48,4 +48,4 @@ sh run13.sh               # parts13, head13, odm_covers, build13, carve13, mount
   - nested stock horns with M2 slots on the SG90/MG90S;
   - all body shells screwed to the frame (`mounts13.py`, list in `mounts.json`).
 - **Mass and loads:** total mass is 1.63 kg. Worst servo loads are knee 62 % and neck pitch 68 %.
-- **Walking:** trained for 4000 rounds (`policy/`) at 1575 g. Still walks on the redesigned model (re-run 2026-12-25).
+- **Walking:** trained for 4000 rounds (`policy/`) at 1575 g. Still walks on the redesigned model (re-run 2026-12-25). New policies for a real-world walk, kicking a ball, a small dance and getting up after a fall: see section 4.3b of `../PROJECT_CONTEXT.md`.

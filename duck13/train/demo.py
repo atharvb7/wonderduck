@@ -13,12 +13,13 @@ class Show:
     def __init__(self, out, seed=1):
         self.s = D.DuckSim(seed=seed, extra_mass=0.13); self.s.reset(ball=(1.0, -0.083)); self.s.renderer()
         self.w = imageio.get_writer(out, fps=25, quality=8); self.i = 0; self.cam = [135, -12, 1.2]; self.goal = list(self.cam); self.look = None; self.font = F(34)
+    slow = False
     WALK = "walkreal" if os.path.exists(os.path.join(D.POL, D.FILES["walkreal"])) else "walk"
     def step(self, skill, cmd=(0, 0, 0), text=""):
         if skill == "recover": word = self.s.recover_step()
         else: self.s.step(self.WALK if skill == "walk" else skill, cmd); word = ""
         self.i += 1
-        if self.i % 2 == 0: self.film(text + (": " + word if word and word != "up" else ""))
+        if self.slow or self.i % 2 == 0: self.film(text + (": " + word if word and word != "up" else ""))
         return word
     def film(self, text):
         self.cam = [c + (g - c) * 0.04 for c, g in zip(self.cam, self.goal)]
@@ -51,12 +52,12 @@ if __name__ == "__main__":
     a.run("walk", 1.2, text="Duck13, new design")
     b = s.ball; ok, side = a.go(b[0] - D.S.BALL_XY[0], b[1] - D.S.BALL_XY[1], 0, "1  Walk to the ball")
     a.run("walk", .8, text="1  Walk to the ball"); r = s.ball[:2] - s.pos[:2]; print(f"at the ball: reached {ok}, ball at {r.round(3)} (wanted {D.S.BALL_XY}), heading {math.degrees(s.yaw):.0f} deg")
-    a.goal = [100, -9, 1.0]; a.run("walk", .7, text="2  Kick"); b = s.ball; a.goal = [112, -10, 1.75]
-    a.look = lambda: [*(s.pos[:2] + np.clip(s.ball[:2] - s.pos[:2], -.55, .55)), .16]                # keep the duck and the ball in view
-    a.run("kick", 3.4, text="2  Kick"); a.look = None; print("ball rolled", (s.ball - b)[:2].round(2), "standing", s.is_standing())
+    b = s.ball; p0 = s.pos; a.goal = [118, -12, 1.55]; a.look = lambda: [p0[0] + .55, p0[1], .13]        # camera waits ahead
+    a.run("walk", 1.4, text="2  Kick"); a.slow = True; a.run("kick", 1.5, text="2  Kick  (half speed)"); a.slow = False
+    a.run("kick", 1.6, text="2  Kick"); a.look = None; print("ball rolled", (s.ball - b)[:2].round(2), "standing", s.is_standing())
     a.run("walk", .6); a.goal = [170, -8, .85]; a.run("dance", D.S.DANCE.T, text="3  Dance"); print("after dance upright", round(s.up, 3))
     a.run("walk", 1.0); a.goal = [120, -12, 1.15]
-    for push, n in ((2.2, "forward"), (-1.6, "backward")):
+    for push, n in ((2.2, "forward"), (-2.7, "backward")):
         a.run("walk", 1.5, (.15, 0, 0), "4  Knocked over"); c, k = math.cos(s.yaw), math.sin(s.yaw); s.shove(vx=.6 * push * c, vy=.6 * push * k, wy=2.2 * push)
         for _ in range(60): a.step("walk", text="4  Knocked over")
         print("knocked", n, "upness", round(s.up, 2)); print("stood up again:", a.getup("4  Gets up")); a.run("walk", .8)

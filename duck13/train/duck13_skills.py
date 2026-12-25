@@ -751,6 +751,30 @@ def dance_cfg(play=False):
 
 
 # ================================================================ 4. walk again, this time for the real world
+def past_actions(env):
+    """the two commands before the last one: with a lag of up to 3 control steps these are still on their way to the servos."""
+    a = env.action_manager
+    return torch.cat([a.prev_action, a.prev_prev_action], 1)
+
+
+class lag_ramp:
+    """start with 20 ms of lag at most and allow more only while the duck still walks as fast as it is told to."""
+
+    def __init__(self, cfg, env):
+        self.max, self.q = 4.0, 0.5
+
+    def __call__(self, env, env_ids):
+        cmd = env.command_manager.get_command("twist"); go = cmd[:, :2].norm(dim=1) > 0.08
+        late = go & (env.episode_length_buf > 50)
+        if late.any():
+            e = (_robot(env).data.root_link_lin_vel_b[:, :2] - cmd[:, :2])[late].norm(dim=1) / cmd[late, :2].norm(dim=1)
+            self.q = 0.998 * self.q + 0.002 * float((1 - e).clamp(min=0).mean())          # 1 = exactly as told, 0 = standing still
+        self.max = min(LAG[1], self.max + 8 / (400 * 24)) if self.q > 0.45 else max(4.0, self.max - 8 / (800 * 24)) if self.q < 0.35 else self.max
+        for a in _robot(env).actuators:
+            if a._delay_buffer is not None: a._delay_buffer.max_lag = int(self.max)
+        log = env.extras.setdefault("log", {}); log["Walk/lag_ms"], log["Walk/obeys"] = 5 * int(self.max), self.q
+
+
 def walk_cfg(play=False):
     """the walking task without the body-speed reading and with everything a cheap robot on a real floor throws at it."""
     cfg = V.duck13_flat_env_cfg(play=play)
@@ -760,6 +784,13 @@ def walk_cfg(play=False):
     a["base_ang_vel"].func, a["base_ang_vel"].params = imu_gyro, {}
     a["projected_gravity"].func, a["projected_gravity"].params = imu_gravity, {}
     a["joint_pos"].noise = Unoise(n_min=-.03, n_max=.03)
+    a["past_actions"] = Obs(func=past_actions)
+    for act in cfg.scene.entities["robot"].articulation.actuators:
+        object.__setattr__(act, "delay_update_period", 800)                    # a servo's lag is its own; redraw it every 4 s
+    if not play and REAL:
+        cfg.events["lag_ramp"] = EventTermCfg(func=lag_ramp, mode="step", params={})
+    cfg.rewards["track_linear_velocity"].params["std"] = 0.14
+    cfg.rewards["track_linear_velocity"].weight = 3.0
     cfg.events.update(servo_events())
     cfg.events["trunk_mass"] = EventTermCfg(mode="startup", func=dr.body_mass, params={
         "asset_cfg": SceneEntityCfg("robot", body_names=("trunk",)), "operation": "add", "ranges": (0.0, 0.2)})

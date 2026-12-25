@@ -2,7 +2,7 @@
 
 The single file to read before working on this project. It covers what the robot is, what was built and decided (and why), where everything lives, how to run it, and the full plan to the finished investor demo.
 
-**Last updated:** 2026-12-22, after the printability redesign of the print package (section 4.6). Firmware and hardware status are as of 2026-12-21, after the first flash onto the real ESP32.
+**Last updated:** 2026-12-25, after the kick, dance, get-up and real-world walk were learned in simulation (section 4.3b). Before that: 2026-12-22, after the printability redesign of the print package (section 4.6). Firmware and hardware status are as of 2026-12-21, after the first flash onto the real ESP32.
 
 ---
 
@@ -104,6 +104,39 @@ The single file to read before working on this project. It covers what the robot
   - Policy: `duck13/policy/duck13_walk_4000.pt`.
   - Videos: `renders/duck13_walk_final.mp4`; `duck13_walk_newparts.mp4` (still walks after the parts changed).
 - **Weight:** trained at 1575 g; the robot is now 1622 g in the model (about 1.75 kg with fasteners), with slightly wider legs. Re-run on this model on 2026-12-25: 64 simulated ducks, 10 s on flat ground with no pushes, no falls, mean velocity error 0.04 m/s.
+
+### 4.3b Skills learned in simulation (2026-12-25)
+All in `duck13/train/`, all without sensors the real duck lacks (no body speed, no ball position). Policies in `duck13/policy/`.
+Numbers are from `duck_sim.py`, a second simulator loop in plain MuJoCo that is separate from the training code, with random
+weight, floor grip and sensor noise.
+
+| Skill | Policy | Result in simulation |
+|---|---|---|
+| Walk for the real world | `duck13_walkreal.pt` | 84 stress tests (bumps to 8 mm, 3° slope, slippery floor, 60 ms servo lag, 30 % weaker servos, tilted sensor): 0 falls; 0.14–0.22 m/s when asked for 0.20. The first policy, `duck13_walk_4000.pt`, is kept for comparison |
+| Kick a 7 cm ball, right foot | `duck13_kick.pt` | 32 of 32; about 2 m/s, aim off by 2° (median); 16 of 16 at 40 ms lag, still standing 13 of 16 at 60 ms |
+| Small dance, 16 beats, 9.6 s | `duck13_dance.pt` (moves: `dance13.py`) | 48 of 48 double rounds without a fall, up to 60 ms lag |
+| Get up after a fall | `duck13_pushup.pt` + `duck13_getup.pt` + `getup_moves.npz` | 100 of 100 falls, 25 on each side, 98 at the first try; 3.2 s from the front, 6.6 s from the back or a side |
+| The whole show in one go | `demo.py`, `test_show.py` | 24 of 24 with up to 40 ms lag. Video: `renders/duck13_skills.mp4` |
+
+- **The policies don't see the ball.** Walking up to it uses the simulator's ball position; on the robot that must come from the
+  camera, to within about 2 cm sideways and forward.
+- **Getting up** (`recover_step` in `duck_sim.py`) is a small routine, not one policy:
+  1. legs home, read the tilt sensor;
+  2. on its back or a side: play a fixed roll onto the front (`policy/getup_moves.npz`, 10 of 10 from each side);
+  3. on its front: a guided push-up with the head as a prop. The guide movement was found by direct search
+     (`tune_push.py`), the policy `duck13_pushup.pt` corrects it as it goes; a plain replay only worked about half the time;
+  4. still down: try again.
+- **Servos must reach about 0.8 Nm (8 kg·cm) for a second** to get up: 0.78 Nm worked 12 of 12 from the front and back, 0.72 Nm 1 of 12.
+  A genuine MG996R stalls at 1.08 Nm at 6 V. Walking, kicking and dancing stay within the 0.65 Nm cap.
+- **Joint travel:** getting up uses hip pitch to 0.9, ankle −1.6 to 1.3 and knee −0.7 (`TRUE_RANGE` in `duck13_skills.py`).
+  That is more than `build13.RANGE`, but the printed parts allow it: checked with `fit13.check`, nothing touches. The knee stops
+  at 1.5 on the hip cover. The firmware must allow this travel, and the servos must be mounted so that they can reach it.
+- **Servo lag decides everything.** The first walking policy fell 5 of 6 times at 40 ms of lag and 6 of 6 at 60 ms. Bumps,
+  slopes, slippery floors and noisy sensors were no problem. Everything new is trained with 5–60 ms of random lag. **Measure
+  the real servos' lag** as soon as they arrive.
+- **Run it:** `python train/live.py` (window), `python train/demo.py out.mp4` (video of everything in one take),
+  `test_recover.py`, `test_kick_dance.py`, `stress_walk.py` (tests), `sh train/launch.sh Duck13-Kick kick1` (training).
+  Run tests with at most 3–4 processes while training: more has crashed the desktop.
 
 ### 4.4 Print package (one-shot)
 - **Location:** `duck13/print/` (copy at the top level). It holds:
@@ -273,8 +306,8 @@ Follow `PRINT_GUIDE.md` section 7 for the exact order; `Duck13_assembly.html` sh
    - start-up "sit to stand" motion.
 
 ### Phase F: walking on the real robot (sim to real)
-1. Measure the real robot (mass, centre of mass, servo speed and lag) and update the sim model.
-2. Retrain or fine-tune with extra randomization:
+1. Measure the real robot (mass, centre of mass, servo speed and **lag**, see 4.3b) and update the sim model.
+2. ✅ Done once in simulation on 2026-12-25 (4.3b). Repeat with the measured values. Extra randomization:
    - servo lag;
    - mass ±15 %;
    - motor strength;
